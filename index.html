@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hablemos: Colombian Spanish</title>
+<meta name="claude:search" content="A self-paced Spanish course app focused on Colombian Spanish for talking with family. Twenty-four chapters over six months with English explanations, audio examples, vocabulary, and a practical test after each chapter that explains every mistake in English, plus a month-3 checkpoint and a final exam. Includes a 26-week study plan and a spaced-repetition flashcard review deck, styled in the yellow, blue and red of the Colombian flag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1230);--ink:light-dark(#0d1633,#eef1fb);--mut:light-dark(#4a5375,#a9b2d4);--y:#FCD116;--b:light-dark(#003893,#5b8cff);--bd:#003893;--r:#CE1126;--card:light-dark(#f3f5fb,#141d42);--line:light-dark(#dde2f0,#26305c);--ok:light-dark(#0a7a3e,#4bd38a);--bad:light-dark(#b00e20,#ff6b7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,7vw,52px);font-weight:800}h2{font-size:clamp(24px,5vw,34px);font-weight:800}h3{font-size:19px;font-weight:600}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.btn{background:var(--bd);color:#fff;font-weight:600;padding:10px 20px}.btn.y{background:var(--y);color:#0d1633}.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.mut{color:var(--mut)}.es{font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--bd);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{font:800 22px Archivo,sans-serif;color:var(--y)}
+.flag{display:flex;height:6px}.flag i{flex:2;background:var(--y)}.flag i+i{flex:1;background:var(--bd)}.flag i+i+i{background:var(--r)}
+#slow{background:transparent;color:#fff;border:1px solid #ffffff66;padding:6px 12px;font-size:14px}
+</style>
+<header><div class="wrap"><span class="logo">¡Hablemos!</span><button id="slow" type="button">Audio: normal</button></div></header>
+<div class="flag"><i></i><i></i><i></i></div>
+
+<style>
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;color:var(--mut);font-weight:600;font-size:14px;min-height:60px;border-radius:0}
+nav.tabs button.on{color:var(--b);box-shadow:inset 0 3px 0 var(--r)}
+</style>
+<nav class="tabs"><button data-v="home" class="on">Home</button><button data-v="course">Course</button><button data-v="review">Review <span id="due"></span></button></nav>
+
+<style>
+.hero{background:var(--y);color:#0d1633;padding:28px 0 32px}
+.hero p{max-width:60ch;font-size:17px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+.stats b{display:block;font:800 40px Archivo,sans-serif;color:var(--bd)}
+.stats span{font-size:14px}
+.path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+.node{background:#fff;color:#0d1633;border:2px solid var(--bd);min-height:64px;padding:6px;font-size:12px;line-height:1.2;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.node b{font:800 18px Archivo,sans-serif;color:var(--bd)}
+.node.done{background:var(--bd);color:#fff}.node.done b{color:var(--y)}
+.node.part{border-color:var(--r);box-shadow:inset 0 -5px 0 var(--r)}
+@media(max-width:560px){.path{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sec{padding:30px 0;border-bottom:1px solid var(--line)}
+.weeks{display:grid;gap:6px;margin-top:12px}
+.wk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.wk span{font-weight:600;color:var(--b)}
+.wk div{background:var(--card);border-left:5px solid var(--y);padding:8px 12px;border-radius:0 10px 10px 0}
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.daily div{background:var(--card);border-radius:14px;padding:14px}
+.daily b{font:800 26px Archivo,sans-serif;color:var(--r);display:block}
+.note{border-left:5px solid var(--r);padding:4px 0 4px 14px;margin:14px 0;max-width:65ch}
+</style>
+<main id="app"></main>
+
+<div id="toast" style="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--bd);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:20;max-width:90vw;font-size:15px"></div>
+
+<style>
+.chlist{display:grid;gap:10px;margin:10px 0 26px}
+.mh{margin:22px 0 4px;color:var(--b)}
+.chrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);color:var(--ink);text-align:left;padding:12px 14px;border:1px solid var(--line)}
+.chrow .n{font:800 28px Archivo,sans-serif;color:var(--b)}
+.chrow small{display:block;color:var(--mut);font-size:14px}
+.badge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.badge.ok{background:var(--ok);color:#fff}.badge.mid{background:var(--y);color:#0d1633}
+.chhead{background:var(--bd);color:#fff;padding:22px 0}.chhead h1{color:var(--y)}
+.back{background:none;color:inherit;padding:0;font-weight:600;min-height:36px}
+.lesson{padding:22px 0;border-bottom:1px solid var(--line)}
+.lesson ul{padding-left:20px}.lesson li{margin:6px 0}
+.lesson table{border-collapse:collapse;margin:10px 0;width:100%;font-size:15px}
+.lesson td,.lesson th{border:1px solid var(--line);padding:6px 8px;text-align:left}.lesson th{background:var(--card)}
+.ex{display:grid;gap:6px;margin-top:12px}
+.exr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:6px 10px}
+.spk{width:44px;height:44px;border-radius:50%;background:var(--y);color:#0d1633;display:grid;place-items:center;padding:0}
+.spk svg{width:20px;height:20px}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.cta{background:var(--y);color:#0d1633;padding:24px 0;margin-top:20px}
+</style>
+
+<style>
+.tbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0}.tbar i{display:block;height:100%;background:var(--r);transition:width .3s}
+.qcard{background:var(--card);border-radius:18px;padding:20px;margin:12px 0}
+.qk{font-size:13px;font-weight:600;color:var(--r)}
+.qq{font:600 21px/1.3 Archivo,sans-serif;margin:8px 0 16px}
+.opts{display:grid;gap:8px}
+.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left;padding:10px 14px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.inp{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.chip{background:var(--bg);color:var(--ink);border:2px solid var(--b);padding:6px 14px;font-weight:600}
+.built{border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:12px}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-left:6px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-left:6px solid var(--bad)}
+.fb h3{margin:0 0 6px}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acc button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:4px 12px;font-size:17px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.big{font:800 64px Archivo,sans-serif;color:var(--b)}
+.miss{background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0}
+</style>
+
+<style>
+.fc{background:var(--bd);color:#fff;border-radius:22px;min-height:240px;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;margin:16px 0}
+.fc .w{font:800 clamp(28px,7vw,42px)/1.15 Archivo,sans-serif;color:var(--y)}
+.fc .m{font-size:20px;margin-top:14px}
+.fc small{opacity:.75;margin-top:16px}
+</style>
+
+<script>
+{
+const CH=[
+{t:'Sounds & greetings',s:'Pronunciation, hellos, thanks and goodbyes',L:[
+{h:'Spanish is spelled the way it sounds',p:`<p>Learn these rules once and you can read almost any Spanish word aloud correctly.</p><ul><li><b>Vowels never change:</b> a = "ah", e = "eh", i = "ee", o = "oh", u = "oo". Keep them short and crisp, with no English glide (say "no", not "noh-oo").</li><li><b>h is silent:</b> hola = "OH-la".</li><li><b>j</b> (and g before e or i) is a breathy h: Juan = "HWAN", gente = "HEN-teh".</li><li><b>ll and y</b> sound like English y in Colombia: calle = "KAH-yeh".</li><li><b>ñ</b> = "ny": mañana = "mah-NYAH-nah".</li><li><b>r</b> between vowels is a quick tap, like the tt in American "butter" (pero). <b>rr</b>, and r at the start of a word, is rolled (perro, Rosa).</li><li><b>z</b>, and <b>c</b> before e or i, sound like s in Latin America: gracias = "GRAH-see-ahs".</li><li><b>b and v</b> sound the same: vamos = "BAH-mos".</li></ul>`,ex:[['hola','hello'],['gracias','thank you'],['mañana','tomorrow / morning'],['pero / perro','but / dog (tap vs. roll)'],['calle','street']]},
+{h:'Where the stress goes',p:`<p>Two rules cover almost every word:</p><ul><li>Ends in a <b>vowel, n or s</b>: stress the second-to-last syllable. CA-sa, HA-blan, a-MI-gos.</li><li>Ends in any <b>other consonant</b>: stress the last syllable. ha-BLAR, ciu-DAD, es-pa-ÑOL.</li></ul><p>A written accent mark overrides the rules and shows exactly where the stress goes: ca-FÉ, ÁR-bol. Accents also separate words that look alike: <b>sí</b> (yes) vs <b>si</b> (if), <b>tú</b> (you) vs <b>tu</b> (your), <b>él</b> (he) vs <b>el</b> (the).</p>`,ex:[['café','coffee'],['hablar','to speak'],['Colombia','Colombia (co-LOM-bia)']]},
+{h:'Saying hello, Colombian style',p:`<p>Colombians greet everyone, and skipping a greeting can come across as cold. When you arrive at your in-laws’ house, greet each person individually, usually with a hug or a kiss on the right cheek between men and women.</p><ul><li><b>Buenos días</b> until about noon, <b>buenas tardes</b> until dark, <b>buenas noches</b> after dark (it also means goodnight).</li><li>Colombians often shorten all of these to just <b>¡Buenas!</b></li><li><b>¿Qué más?</b> literally "what else?" is the classic Colombian "what’s up?". Reply <b>Bien, ¿y tú?</b> or <b>Todo bien</b>.</li><li><b>¿Cómo está?</b> (formal), <b>¿Cómo vas?</b> and <b>¿Cómo va todo?</b> are everywhere too.</li><li>Meeting someone: <b>Mucho gusto</b> (nice to meet you). A man says <b>encantado</b>, a woman <b>encantada</b>.</li></ul>`,ex:[['¡Buenas! ¿Qué más?','Hi! How’s it going?'],['Bien, gracias. ¿Y usted?','Good, thanks. And you?'],['Mucho gusto, soy el esposo de Carolina.','Nice to meet you, I’m Carolina’s husband.']]},
+{h:'Thanks and goodbyes',p:`<ul><li><b>Gracias / muchas gracias</b>: thanks / thank you very much.</li><li>The classic Colombian reply is <b>con mucho gusto</b> ("with pleasure") rather than "de nada". In shops you’ll hear <b>a la orden</b> ("at your service").</li><li><b>Chao</b> is the everyday Colombian goodbye. Also <b>hasta luego</b> (see you later), <b>nos vemos</b> (see you), <b>hasta mañana</b>.</li><li>A warm send-off: <b>que esté muy bien</b> ("be well", formal) or <b>que estés bien</b> to someone you call tú.</li></ul>`,ex:[['Muchas gracias por todo.','Thank you very much for everything.'],['Con mucho gusto.','You’re welcome.'],['Bueno, chao, nos vemos mañana.','OK, bye, see you tomorrow.']]}],
+V:[['hola','hello'],['buenos días','good morning'],['buenas tardes','good afternoon'],['buenas noches','good evening / goodnight'],['¡buenas!','hi! (casual)'],['¿qué más?','what’s up?'],['¿cómo está?','how are you? (formal)'],['mucho gusto','nice to meet you'],['gracias','thank you'],['con mucho gusto','you’re welcome'],['por favor','please'],['chao','bye'],['hasta luego','see you later'],['nos vemos','see you']],
+Q:[
+{k:'mc',q:'It’s 3:00 p.m. and you arrive at your mother-in-law’s house. What do you say?',o:['Buenos días','Buenas tardes','Buenas noches','Hasta luego'],a:1,why:'Buenas tardes covers the afternoon until it gets dark. Buenos días is only for the morning, and buenas noches is for after dark. Hasta luego is a goodbye.'},
+{k:'ls',say:'¿Qué más? ¿Cómo vas?',o:['What else do you want?','What’s up? How’s it going?','Where are you going?','How much more?'],a:1,why:'¿Qué más? literally means "what else?", but in Colombia it’s a friendly "what’s up?". ¿Cómo vas? means "how are you doing?".'},
+{k:'mc',q:'Your father-in-law thanks you for helping. What is the most Colombian reply?',o:['De nada','No problema','Con mucho gusto','Por favor'],a:2,why:'De nada is understood everywhere, but Colombians typically say con mucho gusto. "No problema" is not correct Spanish (it would be "no hay problema").'},
+{k:'fill',q:'Nice to meet you: "Mucho ___."',a:['gusto'],why:'Mucho gusto means "much pleasure". It’s the standard way to say nice to meet you.'},
+{k:'mc',q:'You are a man meeting your wife’s cousin. Which word fits?',o:['Encantado','Encantada'],a:0,why:'The ending matches the speaker. A man says encantado; a woman says encantada.'},
+{k:'tr',q:'Good morning, how are you? (formal)',a:['Buenos días, ¿cómo está?','Buenos días, ¿cómo está usted?','Buen día, ¿cómo está?'],why:'Buenos días is plural in Spanish even though English says "morning". With in-laws, use the formal ¿cómo está (usted)? rather than ¿cómo estás?'},
+{k:'mc',q:'How do you pronounce "hola"?',o:['HO-la, with h as in "hat"','OH-la, with a silent h','YO-la'],a:1,why:'The letter h is always silent in Spanish, so hola sounds like "OH-la".'},
+{k:'mc',q:'The j in "Juan" and "jugo" sounds like…',o:['English j in "jump"','English h in "hat"','English y in "yes"'],a:1,why:'Spanish j is a breathy h sound, a little raspier than English h.'},
+{k:'ord',a:['Chao, nos vemos mañana.','Nos vemos mañana, chao.'],en:'Bye, see you tomorrow.',why:'Nos vemos literally means "we see each other". The time word (mañana) comes after it.'},
+{k:'tr',q:'Thank you very much',a:['Muchas gracias','Muchísimas gracias'],why:'Gracias is a feminine plural noun, so "very much" is muchas, not mucho or muchos.'}]},
+
+{t:'Tú, usted & the basics of grammar',s:'Who is “you”, gender, and articles',L:[
+{h:'The subject pronouns',p:`<table><tr><th>Spanish</th><th>English</th></tr><tr><td>yo</td><td>I</td></tr><tr><td>tú</td><td>you (informal)</td></tr><tr><td>usted</td><td>you (formal)</td></tr><tr><td>él / ella</td><td>he / she</td></tr><tr><td>nosotros / nosotras</td><td>we (nosotras = all women)</td></tr><tr><td>ustedes</td><td>you all</td></tr><tr><td>ellos / ellas</td><td>they (ellas = all women)</td></tr></table><p>You may see <b>vosotros</b> in textbooks: it’s only used in Spain. In Colombia, <b>ustedes</b> is "you all" for any group, friends or strangers.</p>`,ex:[['Yo soy de Atlanta.','I’m from Atlanta.'],['Ella es de Colombia.','She’s from Colombia.'],['¿Ustedes quieren café?','Do you all want coffee?']]},
+{h:'Usted in Colombia: it’s not only formal',p:`<p>This trips up many learners. In much of Colombia, especially Bogotá and the Paisa region (Medellín), people use <b>usted</b> even with close friends, spouses and their own children. There it can sound warm, not distant. People from the Caribbean coast use <b>tú</b> more. In Boyacá and around Bogotá you may even hear <b>sumercé</b>, a very affectionate, respectful "you".</p><p><b>Your safe rule:</b> use <b>usted</b> with your in-laws, older relatives and anyone you’ve just met. If they say <b>"tutéame"</b> or <b>"trátame de tú"</b>, switch to tú. With your wife and people your age, copy whatever they use with you.</p>`,ex:[['¿Cómo está usted, doña Gloria?','How are you, Mrs. Gloria? (respectful)'],['Puede tutearme.','You can call me tú.']]},
+{h:'You can drop the pronoun',p:`<p>Spanish verb endings already show who is acting, so pronouns are usually left out. <b>Soy de Atlanta</b> sounds more natural than <i>Yo soy de Atlanta</i>. Use the pronoun only for emphasis, contrast or clarity: <b>Yo soy de Atlanta y ella es de Cali.</b></p>`,ex:[['Hablo un poco de español.','I speak a little Spanish.'],['Somos de Georgia.','We’re from Georgia.']]},
+{h:'Gender and "the / a"',p:`<p>Every noun is masculine or feminine, and the words around it change to match.</p><table><tr><th></th><th>masculine</th><th>feminine</th></tr><tr><td>the (one)</td><td>el</td><td>la</td></tr><tr><td>the (many)</td><td>los</td><td>las</td></tr><tr><td>a / some</td><td>un / unos</td><td>una / unas</td></tr></table><ul><li>Words ending in <b>-o</b> are usually masculine, <b>-a</b> usually feminine.</li><li>Common exceptions: <b>el día</b>, <b>el mapa</b>, <b>el problema</b>, <b>la mano</b>.</li><li>Words ending in <b>-ción</b>, <b>-dad</b> are feminine: la canción, la ciudad.</li><li>Adjectives match too and usually go after the noun: <b>la casa bonita</b>, <b>los amigos simpáticos</b>.</li><li>Plurals: add <b>-s</b> after a vowel, <b>-es</b> after a consonant: casa → casas, ciudad → ciudades.</li></ul>`,ex:[['el niño alto','the tall boy'],['la niña alta','the tall girl'],['un día bonito','a beautiful day']]}],
+V:[['yo','I'],['tú','you (informal)'],['usted','you (formal)'],['él / ella','he / she'],['nosotros','we'],['ustedes','you all'],['ellos / ellas','they'],['el hombre','the man'],['la mujer','the woman'],['el niño / la niña','the boy / the girl'],['la casa','the house'],['el día','the day'],['la ciudad','the city'],['bonito / bonita','pretty, nice']],
+Q:[
+{k:'mc',q:'You’re talking to your wife’s grandmother for the first time. Which "you" do you use?',o:['tú','usted','vosotros'],a:1,why:'Usted shows respect to elders and in-laws. Wait for them to invite you to use tú. Vosotros is only used in Spain.'},
+{k:'mc',q:'You’re asking a group of your wife’s cousins if they want to go out. "You all" is…',o:['vosotros','ustedes','ellos'],a:1,why:'In Colombia (and all of Latin America) ustedes is "you all" for any group, formal or casual. Ellos means "they".'},
+{k:'fill',q:'___ casa de mi suegra (the)',a:['la'],why:'Casa ends in -a and is feminine, so it takes la.'},
+{k:'fill',q:'Buenos días. ¡Qué ___ tan bonito! (day)',a:['día'],acc:1,why:'Día is one of the few masculine nouns ending in -a: el día, buenos días, un día bonito.'},
+{k:'mc',q:'Choose the correct phrase: "the pretty woman"',o:['el mujer bonito','la mujer bonita','la mujer bonito','la bonita mujer es'],a:1,why:'Mujer is feminine, so both the article and the adjective are feminine: la … bonita. The adjective usually comes after the noun.'},
+{k:'tr',q:'I’m from Atlanta.',a:['Soy de Atlanta.','Yo soy de Atlanta.'],why:'Ser + de expresses origin. The pronoun yo is optional because soy already means "I am".'},
+{k:'mc',q:'Your Colombian wife calls you "usted" at home. What does that most likely mean?',o:['She’s angry at you','It’s normal and affectionate in many Colombian regions','She thinks you’re a stranger'],a:1,why:'In Bogotá and the Paisa region, usted is commonly used between spouses and close family. It isn’t cold there.'},
+{k:'ls',say:'¿Usted es de Estados Unidos?',o:['Do you live in the United States?','Are you from the United States?','Is he going to the United States?'],a:1,why:'Es de = is from. Usted es de… = you are from… The rising tone makes it a question.'},
+{k:'ord',a:['Ella es de Colombia.'],en:'She is from Colombia.',why:'Subject (ella) + verb (es) + de + place. Spanish word order here matches English.'},
+{k:'mc',q:'"We" when the group is all women is…',o:['nosotros','nosotras','ellas'],a:1,why:'Nosotras is used only when every person in the group is female. A mixed group uses nosotros.'}]},
+
+{t:'Ser vs. estar',s:'The two verbs for “to be”',L:[
+{h:'Two verbs, one English word',p:`<table><tr><th></th><th>ser</th><th>estar</th></tr><tr><td>yo</td><td>soy</td><td>estoy</td></tr><tr><td>tú</td><td>eres</td><td>estás</td></tr><tr><td>usted / él / ella</td><td>es</td><td>está</td></tr><tr><td>nosotros</td><td>somos</td><td>estamos</td></tr><tr><td>ustedes / ellos</td><td>son</td><td>están</td></tr></table><p>Memorize both columns. You’ll use them in nearly every conversation.</p>`,ex:[['Soy americano.','I’m American.'],['Estoy bien.','I’m fine.']]},
+{h:'Ser: what something IS',p:`<p>Use <b>ser</b> for things that define a person or thing:</p><ul><li><b>Identity and relationships:</b> Soy el esposo de Carolina.</li><li><b>Origin and nationality:</b> Ella es colombiana. Es de Barranquilla.</li><li><b>Job:</b> Soy gerente.</li><li><b>Description and personality:</b> Mi suegra es muy amable.</li><li><b>Time and dates:</b> Son las tres. Hoy es lunes.</li><li><b>Where an event takes place:</b> La fiesta es en la casa de mi tía.</li></ul>`,ex:[['Mi suegra es muy amable.','My mother-in-law is very kind.'],['Son las ocho.','It’s eight o’clock.']]},
+{h:'Estar: how or where something is right now',p:`<p>Remember the rhyme: <i>"How you feel and where you are, that is when you use estar."</i></p><ul><li><b>Location:</b> Estamos en Medellín. ¿Dónde está el baño?</li><li><b>Feelings and moods:</b> Estoy cansado. Ella está feliz.</li><li><b>Temporary conditions:</b> La sopa está caliente.</li><li><b>Actions in progress</b> (estar + -ando / -iendo): Estoy aprendiendo español.</li></ul>`,ex:[['¿Dónde está el baño?','Where is the bathroom?'],['Estoy aprendiendo español.','I’m learning Spanish.']]},
+{h:'Same adjective, different meaning',p:`<table><tr><th>with ser</th><th>with estar</th></tr><tr><td>es aburrido: is boring</td><td>está aburrido: is bored</td></tr><tr><td>es listo: is clever</td><td>está listo: is ready</td></tr><tr><td>es rico: is rich</td><td>está rico: tastes delicious</td></tr><tr><td>es malo: is bad (a bad person)</td><td>está malo: is sick / has gone bad</td></tr></table><p>Compliment your mother-in-law’s cooking with <b>¡Está muy rico!</b> Saying <i>es rico</i> would mean the food is wealthy.</p>`,ex:[['¡Está muy rico!','It’s really delicious!'],['¿Ya está listo?','Are you ready yet?']]}],
+V:[['ser','to be (identity)'],['estar','to be (state, location)'],['soy / estoy','I am'],['es / está','he/she is, you are (formal)'],['somos / estamos','we are'],['son / están','they are, you all are'],['cansado','tired'],['feliz','happy'],['amable','kind'],['listo','ready / clever'],['rico','delicious / rich'],['el baño','the bathroom'],['aquí','here'],['hoy','today']],
+Q:[
+{k:'fill',q:'Yo ___ cansado. (tired right now)',a:['estoy'],why:'Feelings and physical states use estar: estoy cansado.'},
+{k:'fill',q:'Mi esposa ___ de Colombia.',a:['es'],why:'Origin always uses ser: es de Colombia.'},
+{k:'mc',q:'You want to say "The food is delicious!" at dinner.',o:['¡La comida es rica!','¡La comida está rica!','¡La comida son ricos!'],a:1,why:'Estar + rico describes how something tastes right now. Ser + rico means rich (wealthy).'},
+{k:'mc',q:'La fiesta ___ en la casa de mi suegra.',o:['es','está'],a:0,why:'Tricky one: location normally takes estar, but the location of an event (party, meeting, concert) takes ser.'},
+{k:'tr',q:'We are in Medellín.',a:['Estamos en Medellín.','Nosotros estamos en Medellín.'],why:'Location of people or things takes estar. Estamos = we are.'},
+{k:'tr',q:'My mother-in-law is very kind.',a:['Mi suegra es muy amable.','Mi suegra es muy simpática.','Mi suegra es muy linda.'],why:'Personality traits are part of who someone is, so they take ser.'},
+{k:'mc',q:'"Él está aburrido" means…',o:['He is boring','He is bored','He is ready'],a:1,why:'With estar, aburrido describes a current feeling: bored. With ser (es aburrido) it would mean boring.'},
+{k:'fill',q:'¿Qué hora es? ___ las ocho.',a:['son'],why:'Time uses ser. Use son for every hour except one o’clock, which is es la una.'},
+{k:'ls',say:'Estoy aprendiendo español.',o:['I’m learning Spanish.','I’m a Spanish teacher.','I want to learn Spanish.'],a:0,why:'Estar + aprendiendo describes an action in progress: I am learning.'},
+{k:'ord',a:['Mi esposa es muy bonita.'],en:'My wife is very beautiful.',why:'Description of a person uses ser. Muy (very) goes right before the adjective.'}]},
+
+{t:'Family & numbers',s:'In-laws, possessives, age and counting',L:[
+{h:'La familia',p:`<table><tr><th>Spanish</th><th>English</th></tr><tr><td>la esposa / el esposo</td><td>wife / husband</td></tr><tr><td>la suegra / el suegro</td><td>mother-in-law / father-in-law</td></tr><tr><td>los suegros</td><td>in-laws (parents-in-law)</td></tr><tr><td>el cuñado / la cuñada</td><td>brother-in-law / sister-in-law</td></tr><tr><td>el hijo / la hija</td><td>son / daughter</td></tr><tr><td>el hermano / la hermana</td><td>brother / sister</td></tr><tr><td>los padres</td><td>parents</td></tr><tr><td>el tío / la tía</td><td>uncle / aunt</td></tr><tr><td>el primo / la prima</td><td>cousin</td></tr><tr><td>el abuelo / la abuela</td><td>grandfather / grandmother</td></tr><tr><td>el sobrino / la sobrina</td><td>nephew / niece</td></tr><tr><td>el nieto / la nieta</td><td>grandson / granddaughter</td></tr></table><p>A masculine plural covers mixed groups: <b>los hermanos</b> can mean brothers, or brothers and sisters.</p>`,ex:[['Ella es mi cuñada.','She’s my sister-in-law.'],['Los abuelos viven en Bogotá.','The grandparents live in Bogotá.']]},
+{h:'My, your, our',p:`<ul><li><b>mi / mis</b>: my</li><li><b>tu / tus</b>: your (tú)</li><li><b>su / sus</b>: his, her, their, or your (usted / ustedes)</li><li><b>nuestro / nuestra / nuestros / nuestras</b>: our</li></ul><p>These agree with the thing owned, not the owner: <b>mis suegros</b> (my in-laws), <b>nuestra familia</b>. Spanish has no "’s": you say <b>la familia de mi esposa</b> (the family of my wife).</p>`,ex:[['Mis suegros son muy amables.','My in-laws are very kind.'],['la familia de mi esposa','my wife’s family']]},
+{h:'Tener: to have, and to say your age',p:`<p><b>tengo, tienes, tiene, tenemos, tienen</b></p><p>Spanish uses tener for age: <b>Tengo cuarenta años</b> (literally "I have 40 years"). Never say <i>soy cuarenta</i>. Ask: <b>¿Cuántos años tiene?</b></p><p><b>Numbers:</b> 1 uno, 2 dos, 3 tres, 4 cuatro, 5 cinco, 6 seis, 7 siete, 8 ocho, 9 nueve, 10 diez, 11 once, 12 doce, 13 trece, 14 catorce, 15 quince, 16 dieciséis, 17 diecisiete, 18 dieciocho, 19 diecinueve, 20 veinte, 21 veintiuno, 30 treinta, 31 treinta y uno, 40 cuarenta, 50 cincuenta, 60 sesenta, 70 setenta, 80 ochenta, 90 noventa, 100 cien, 1.000 mil.</p><p>Colombia writes thousands with a dot and decimals with a comma: 50.000 pesos.</p>`,ex:[['Tenemos dos hijos.','We have two children.'],['¿Cuántos años tiene su papá?','How old is your dad?'],['Mi hijo tiene tres años.','My son is three years old.']]},
+{h:'Terms of affection',p:`<p>Colombian families are affectionate with words:</p><ul><li><b>mi amor, mi vida, mi cielo</b>: my love, my life, my heaven. Used between spouses and toward kids.</li><li><b>mijo / mija</b> (from mi hijo / mi hija): parents and older relatives use it for adult children, and spouses use it with each other.</li><li><b>gordo / gorda</b>: an affectionate pet name between couples and family, not an insult. Don’t use it with in-laws until you hear them use it with you.</li><li><b>don / doña</b> + first name: a respectful way to address older people, like don Jorge, doña Gloria.</li></ul>`,ex:[['¿Cómo está, doña Gloria?','How are you, doña Gloria?'],['Te quiero mucho, mi amor.','I love you very much, my love.']]}],
+V:[['la esposa','wife'],['el esposo','husband'],['la suegra','mother-in-law'],['el suegro','father-in-law'],['los suegros','in-laws'],['el cuñado','brother-in-law'],['la cuñada','sister-in-law'],['el hijo / la hija','son / daughter'],['el hermano / la hermana','brother / sister'],['el primo / la prima','cousin'],['el tío / la tía','uncle / aunt'],['el abuelo / la abuela','grandfather / grandmother'],['tener','to have'],['¿cuántos años tiene?','how old are you/is he?'],['quince','fifteen'],['veinte','twenty']],
+Q:[
+{k:'mc',q:'"My brother-in-law" is…',o:['mi suegro','mi cuñado','mi sobrino','mi primo'],a:1,why:'Cuñado = brother-in-law. Suegro is father-in-law, sobrino nephew, primo cousin.'},
+{k:'fill',q:'___ suegros son muy amables. (My)',a:['mis'],why:'Suegros is plural, so "my" becomes mis.'},
+{k:'mc',q:'How do you say "My son is three years old"?',o:['Mi hijo es tres años.','Mi hijo tiene tres años.','Mi hijo está tres años.'],a:1,why:'Age uses tener: tiene tres años, literally "has three years".'},
+{k:'tr',q:'I have two brothers.',a:['Tengo dos hermanos.','Yo tengo dos hermanos.'],why:'Tengo = I have. Hermanos is plural; with tener no "the" is needed.'},
+{k:'ls',say:'¿Cuántos años tiene su papá?',o:['Where does your dad live?','How old is your dad?','How many children does your dad have?'],a:1,why:'¿Cuántos años tiene…? = How many years does … have? That’s how Spanish asks age.'},
+{k:'mc',q:'How do you say "Carolina’s family"?',o:['Carolina’s familia','la familia de Carolina','la Carolina familia'],a:1,why:'Spanish has no apostrophe-s. Use la [thing] de [owner].'},
+{k:'mc',q:'Your father-in-law calls his adult daughter "mija". What does it mean?',o:['My daughter / my dear','My friend','Miss'],a:0,why:'Mija is short for mi hija (my daughter). It’s an affectionate term, also used between spouses.'},
+{k:'fill',q:'Nosotros ___ una familia grande. (tener)',a:['tenemos'],why:'Nosotros form of tener is tenemos.'},
+{k:'mc',q:'Which number is 15?',o:['cincuenta','quince','cinco','quinientos'],a:1,why:'Quince = 15. Cinco = 5, cincuenta = 50, quinientos = 500.'},
+{k:'ord',a:['La hermana de mi esposa se llama Ana.'],en:'My wife’s sister is named Ana.',why:'La hermana de mi esposa = "the sister of my wife". Se llama = is named (literally "calls herself").'}]},
+
+{t:'Present tense: regular verbs',s:'Talking about what you do',L:[
+{h:'How verbs work',p:`<p>Every verb in the dictionary ends in <b>-ar</b>, <b>-er</b> or <b>-ir</b>. Remove that ending and add the one for the person.</p><table><tr><th></th><th>hablar (speak)</th><th>comer (eat)</th><th>vivir (live)</th></tr><tr><td>yo</td><td>hablo</td><td>como</td><td>vivo</td></tr><tr><td>tú</td><td>hablas</td><td>comes</td><td>vives</td></tr><tr><td>usted / él / ella</td><td>habla</td><td>come</td><td>vive</td></tr><tr><td>nosotros</td><td>hablamos</td><td>comemos</td><td>vivimos</td></tr><tr><td>ustedes / ellos</td><td>hablan</td><td>comen</td><td>viven</td></tr></table><p>-er and -ir verbs are identical except for nosotros (-emos vs -imos).</p>`,ex:[['Hablo inglés.','I speak English.'],['¿Dónde vive usted?','Where do you live?'],['Comemos a las siete.','We eat at seven.']]},
+{h:'Verbs worth learning now',p:`<p><b>-ar:</b> trabajar (work), estudiar (study), cocinar (cook), necesitar (need), llegar (arrive), llamar (call), escuchar (listen), bailar (dance), tomar (take / drink), visitar (visit), viajar (travel), ayudar (help).</p><p><b>-er:</b> comer (eat), beber (drink), aprender (learn), leer (read), creer (believe), vender (sell).</p><p><b>-ir:</b> vivir (live), escribir (write), abrir (open), compartir (share), subir (go up).</p><p>Colombians usually say <b>tomar</b> rather than beber for drinking: <i>¿Qué quiere tomar?</i></p>`,ex:[['Trabajo en Atlanta.','I work in Atlanta.'],['¿Qué quiere tomar?','What would you like to drink?']]},
+{h:'Saying no, and what the present can mean',p:`<ul><li>Put <b>no</b> right before the verb: <b>No hablo mucho español.</b></li><li>Double negatives are correct: <b>No como nada</b> (I don’t eat anything), <b>No llamo nunca</b>.</li><li>One present form covers "I speak", "I’m speaking" and "I do speak".</li><li>The present is also used for near plans: <b>Mañana trabajo</b> = I’m working tomorrow.</li></ul>`,ex:[['No hablo mucho español, pero aprendo.','I don’t speak much Spanish, but I’m learning.'],['Mañana trabajo.','I’m working tomorrow.']]}],
+V:[['hablar','to speak'],['trabajar','to work'],['cocinar','to cook'],['necesitar','to need'],['llegar','to arrive'],['bailar','to dance'],['tomar','to take / to drink'],['ayudar','to help'],['comer','to eat'],['aprender','to learn'],['leer','to read'],['vivir','to live'],['escribir','to write'],['compartir','to share'],['nada','nothing'],['nunca','never']],
+Q:[
+{k:'fill',q:'Yo ___ en Atlanta. (vivir)',a:['vivo'],why:'Yo forms of regular verbs end in -o: viv- + o = vivo.'},
+{k:'fill',q:'Mi esposa ___ español e inglés. (hablar)',a:['habla'],why:'For él / ella / usted, -ar verbs end in -a: habla. Note: y (and) becomes e before a word starting with an i sound.'},
+{k:'fill',q:'Nosotros ___ arepas. (comer)',a:['comemos'],why:'Nosotros with -er verbs ends in -emos: comemos.'},
+{k:'tr',q:'I work a lot.',a:['Trabajo mucho.','Yo trabajo mucho.'],why:'Trabajar → trabajo for yo. Mucho goes after the verb.'},
+{k:'tr',q:'We live in Georgia.',a:['Vivimos en Georgia.','Nosotros vivimos en Georgia.'],why:'Vivir is an -ir verb, so the nosotros form is vivimos (not vivemos).'},
+{k:'mc',q:'Ustedes ___ rápido. (aprender)',o:['aprendemos','aprenden','aprendes','aprendo'],a:1,why:'Ustedes and ellos share the -en ending for -er verbs: aprenden.'},
+{k:'ls',say:'¿Usted trabaja mañana?',o:['Did you work yesterday?','Are you working tomorrow?','Do you want to work?'],a:1,why:'The present tense plus mañana talks about a near plan: are you working tomorrow?'},
+{k:'mc',q:'Is "No hablo nada de francés" correct Spanish?',o:['Yes, double negatives are normal in Spanish','No, it should be "No hablo algo de francés"','No, you can’t use no and nada together'],a:0,why:'Spanish requires the double negative: no + verb + nada (nothing) / nunca (never) / nadie (nobody).'},
+{k:'ord',a:['Yo cocino para la familia.','Cocino para la familia.'],en:'I cook for the family.',why:'Cocinar → cocino (yo). Para = for.'},
+{k:'fill',q:'¿Tú ___ café? (tomar)',a:['tomas'],why:'Tú forms end in -s: tomas. Colombians use tomar for drinking.'}]},
+
+{t:'The essential irregular verbs',s:'Tener, ir, querer, poder, hacer and friends',L:[
+{h:'Verbs that are only odd in the "yo" form',p:`<p>Many common verbs are regular except for <b>yo</b>. Memorize these:</p><table><tr><th>verb</th><th>yo</th><th>meaning</th></tr><tr><td>hacer</td><td>hago</td><td>I do / make</td></tr><tr><td>tener</td><td>tengo</td><td>I have</td></tr><tr><td>venir</td><td>vengo</td><td>I come</td></tr><tr><td>decir</td><td>digo</td><td>I say</td></tr><tr><td>salir</td><td>salgo</td><td>I go out / leave</td></tr><tr><td>poner</td><td>pongo</td><td>I put</td></tr><tr><td>saber</td><td>sé</td><td>I know (a fact)</td></tr><tr><td>conocer</td><td>conozco</td><td>I know (a person / place)</td></tr><tr><td>ver</td><td>veo</td><td>I see</td></tr></table><p>(Tener, venir and decir also change their stem in other forms: tienes, vienes, dices.)</p>`,ex:[['Hago la comida.','I’m making the food.'],['Vengo de Atlanta.','I’m coming from Atlanta.']]},
+{h:'Stem-changing ("boot") verbs',p:`<p>In these verbs the vowel in the middle changes in every form except nosotros. If you draw a line around the forms that change in a conjugation chart, it looks like a boot.</p><ul><li><b>e → ie:</b> querer (want): quiero, quieres, quiere, <i>queremos</i>, quieren. Also entender (entiendo), pensar (pienso), preferir (prefiero), empezar (empiezo).</li><li><b>o → ue:</b> poder (can): puedo, puedes, puede, <i>podemos</i>, pueden. Also dormir (duermo), volver (vuelvo), costar (cuesta).</li><li><b>e → i:</b> pedir (ask for): pido, pides, pide, <i>pedimos</i>, piden. Also repetir (repito), servir (sirvo).</li></ul>`,ex:[['No entiendo.','I don’t understand.'],['¿Puede repetir, por favor?','Can you repeat, please?'],['Quiero aprender.','I want to learn.']]},
+{h:'Ir, tener que, and hay',p:`<ul><li><b>ir</b> (to go): voy, vas, va, vamos, van. <b>¡Vamos!</b> = Let’s go!</li><li><b>tener que + verb</b> = to have to: <b>Tengo que trabajar.</b></li><li><b>querer / poder + verb</b>: <b>¿Puedo ayudar?</b> (Can I help?) is the most useful phrase at your in-laws’ house.</li><li><b>hay</b> = there is / there are: <b>Hay mucha gente.</b> ¿Hay café?</li></ul>`,ex:[['¿Puedo ayudar?','Can I help?'],['Tengo que trabajar mañana.','I have to work tomorrow.'],['Hay mucha comida.','There’s a lot of food.']]},
+{h:'Saber vs. conocer',p:`<ul><li><b>saber</b>: to know a fact, or know how to do something. <b>Sé cocinar.</b> ¿Sabe dónde está?</li><li><b>conocer</b>: to know (be familiar with) a person or place. <b>Conozco Medellín.</b></li></ul><p>When a person is the object of a verb, Spanish adds <b>a</b>: <b>Conozco a su hermano.</b> This "personal a" has no English translation.</p>`,ex:[['No sé bailar salsa.','I don’t know how to dance salsa.'],['¿Conoce a mi esposa?','Do you know my wife?']]}],
+V:[['hacer','to do / make'],['ir','to go'],['querer','to want / to love'],['poder','to be able to'],['entender','to understand'],['pensar','to think'],['dormir','to sleep'],['pedir','to ask for / order'],['repetir','to repeat'],['saber','to know (facts)'],['conocer','to know (people, places)'],['tener que','to have to'],['hay','there is / there are'],['¡vamos!','let’s go!']],
+Q:[
+{k:'fill',q:'Yo ___ la comida hoy. (hacer)',a:['hago'],why:'Hacer is irregular in the yo form: hago.'},
+{k:'fill',q:'¿___ ayudar? (poder, yo)',a:['puedo'],why:'Poder is an o→ue verb: puedo. ¿Puedo ayudar? = Can I help?'},
+{k:'mc',q:'"We want" is…',o:['quieremos','queremos','queramos','quiermos'],a:1,why:'Nosotros never changes its stem in boot verbs: queremos, not quieremos.'},
+{k:'tr',q:'I have to work.',a:['Tengo que trabajar.','Yo tengo que trabajar.'],why:'Tener que + infinitive = to have to. The second verb stays in its -ar form.'},
+{k:'tr',q:'Can you repeat, please? (formal)',a:['¿Puede repetir, por favor?','¿Me puede repetir, por favor?','¿Puede repetir?','Por favor, ¿puede repetir?'],why:'Puede is the usted form of poder; the second verb (repetir) stays in the infinitive.'},
+{k:'mc',q:'"I know your mom" (we’ve met) is…',o:['Sé su mamá.','Conozco su mamá.','Conozco a su mamá.'],a:2,why:'Knowing a person uses conocer, and a person as the object needs the personal a.'},
+{k:'fill',q:'Nosotros ___ a Colombia en diciembre. (ir)',a:['vamos'],why:'Ir is fully irregular: voy, vas, va, vamos, van.'},
+{k:'ls',say:'No entiendo. ¿Puede hablar más despacio?',o:['I don’t understand. Can you speak more slowly?','I don’t hear. Can you speak louder?','I don’t know. Can you speak English?'],a:0,why:'Entiendo = I understand (e→ie). Más despacio = more slowly. A lifesaver phrase.'},
+{k:'mc',q:'"There are a lot of people" is…',o:['Hay mucha gente.','Está mucha gente.','Son mucha gente.'],a:0,why:'Hay means "there is / there are". Gente is singular and feminine in Spanish, so mucha gente.'},
+{k:'ord',a:['Yo no sé bailar salsa.','No sé bailar salsa.'],en:'I don’t know how to dance salsa.',why:'Saber + infinitive = know how to. No goes right before the verb.'}]},
+
+{t:'Food & the Colombian table',s:'Ordering, compliments and table manners',L:[
+{h:'Colombian food words',p:`<ul><li><b>un tinto</b>: a small black coffee. Not wine! Red wine is <i>vino tinto</i>.</li><li><b>café con leche</b>, <b>aguapanela</b> (hot or cold drink made from cane sugar), <b>chocolate</b> (hot chocolate, often with cheese).</li><li><b>la arepa</b>: corn cake, eaten at almost any meal.</li><li><b>la bandeja paisa</b>: the huge Paisa platter. <b>el ajiaco</b>: Bogotá chicken and potato soup. <b>el sancocho</b>: hearty stew.</li><li><b>la empanada</b>, <b>el buñuelo</b> (cheese fritter), <b>el pandebono</b> (cheese bread), <b>la natilla</b> (Christmas custard).</li><li><b>el jugo</b>: fresh fruit juice. Try lulo, maracuyá (passion fruit), mora (blackberry), guanábana (soursop).</li><li>Meals: <b>el desayuno</b> (breakfast), <b>el almuerzo</b> (lunch, the big meal of the day), <b>la comida / la cena</b> (dinner).</li></ul>`,ex:[['un tinto','a small black coffee'],['jugo de lulo','lulo juice'],['¿Qué hay de almuerzo?','What’s for lunch?']]},
+{h:'Asking politely',p:`<ul><li><b>¿Me regala…?</b> literally "will you gift me…?" It’s how Colombians ask for things in shops and bakeries, and you still pay. <b>¿Me regala un tinto, por favor?</b></li><li><b>Quisiera…</b> (I would like) is softer than quiero.</li><li><b>¿Me pasa la sal?</b>: Could you pass me the salt?</li><li><b>¿Le provoca…?</b>: "Do you feel like…?" Hosts will ask <b>¿Le provoca un tinto?</b> Answer <b>Sí, gracias, muy amable</b> or <b>No, gracias, muy amable</b>.</li></ul>`,ex:[['¿Me regala un tinto, por favor?','Can I have a coffee, please?'],['¿Le provoca un juguito?','Would you like some juice?'],['Sí, gracias, muy amable.','Yes, thank you, that’s very kind.']]},
+{h:'At the table',p:`<ul><li><b>¡Buen provecho!</b>: Enjoy your meal. Say it when the food is served, and to people eating when you walk past or leave the table.</li><li><b>¡Qué rico! / ¡Está delicioso!</b>: How tasty! / It’s delicious!</li><li><b>¿Quién cocinó?</b>: Who cooked?</li><li><b>Estoy lleno</b> (woman: llena): I’m full. Colombians often say <b>quedé lleno</b>.</li><li><b>¿Me sirve un poquito más?</b>: Could I have a little more?</li><li>To turn down more food politely: <b>No, gracias, estoy muy lleno, pero estaba delicioso.</b></li><li><b>Gracias por la comida</b>: Thank you for the meal.</li></ul>`,ex:[['¡Buen provecho!','Enjoy your meal!'],['Estoy lleno, pero estaba delicioso.','I’m full, but it was delicious.'],['Gracias por la comida.','Thanks for the meal.']]}],
+V:[['un tinto','a small black coffee'],['la arepa','corn cake'],['el jugo','juice'],['el desayuno','breakfast'],['el almuerzo','lunch'],['la cena','dinner'],['el agua','water'],['la sal','salt'],['¿me regala…?','can I have…? (Colombian)'],['quisiera','I would like'],['¿le provoca…?','do you feel like…?'],['¡buen provecho!','enjoy your meal'],['¡qué rico!','how tasty!'],['estoy lleno','I’m full'],['un poquito más','a little more']],
+Q:[
+{k:'mc',q:'Your mother-in-law asks "¿Le provoca un tinto?" What is she offering?',o:['A glass of red wine','A small black coffee','A cup of tea'],a:1,why:'In Colombia, un tinto is a small black coffee. Red wine is vino tinto.'},
+{k:'mc',q:'What is the most Colombian way to order a coffee at a bakery?',o:['Dame un café.','¿Me regala un tinto, por favor?','Yo quiero café ahora.'],a:1,why:'¿Me regala…? is the standard polite request in Colombia. Dame (give me) can sound blunt.'},
+{k:'tr',q:'The food is delicious!',a:['¡La comida está deliciosa!','¡La comida está muy rica!','¡La comida está rica!','¡Está delicioso!','¡Está muy rico!','¡Qué rico!'],why:'Use estar for how food tastes. Comida is feminine, so deliciosa / rica.'},
+{k:'ls',say:'¿Le provoca un juguito?',o:['Would you like some juice?','Did you make the juice?','Is the juice cold?'],a:0,why:'¿Le provoca…? = do you feel like…? Juguito is jugo with the affectionate -ito ending.'},
+{k:'fill',q:'Everyone sits down to eat: "¡Buen ___!"',a:['provecho'],why:'¡Buen provecho! is the standard "enjoy your meal".'},
+{k:'mc',q:'In Colombia, el almuerzo is…',o:['A light snack','Lunch, usually the biggest meal of the day','Dinner'],a:1,why:'Almuerzo is lunch, and in Colombia it’s typically the main meal, often soup plus a plate.'},
+{k:'tr',q:'I’m full. (said by a man)',a:['Estoy lleno.','Quedé lleno.','Estoy muy lleno.'],why:'Being full is a state, so it uses estar. A man says lleno, a woman llena.'},
+{k:'mc',q:'What’s the difference between "quiero" and "quisiera"?',o:['No difference','Quisiera ("I would like") is softer and more polite','Quisiera is past tense'],a:1,why:'Quisiera softens the request. It’s a good choice with in-laws and in restaurants.'},
+{k:'ord',a:['¿Me pasa la sal, por favor?'],en:'Could you pass me the salt, please?',why:'Me (to me) goes before the verb: me pasa = pass me.'},
+{k:'fill',q:'Gracias por la ___. (meal)',a:['comida'],why:'Gracias por la comida = thanks for the meal. Por is used for "for" when thanking.'}]},
+
+{t:'Questions & survival phrases',s:'Asking, clarifying and keeping a conversation alive',L:[
+{h:'Question words',p:`<table><tr><th>Spanish</th><th>English</th></tr><tr><td>¿qué?</td><td>what?</td></tr><tr><td>¿quién? / ¿quiénes?</td><td>who?</td></tr><tr><td>¿dónde? / ¿adónde?</td><td>where? / where to?</td></tr><tr><td>¿cuándo?</td><td>when?</td></tr><tr><td>¿cómo?</td><td>how?</td></tr><tr><td>¿cuánto? / ¿cuántos?</td><td>how much? / how many?</td></tr><tr><td>¿cuál?</td><td>which?</td></tr><tr><td>¿por qué?</td><td>why?</td></tr></table><p>Question words always carry an accent. <b>¿Por qué?</b> (two words) asks why; <b>porque</b> (one word, no accent) answers: because.</p>`,ex:[['¿Por qué estudia español? Porque mi esposa es colombiana.','Why are you studying Spanish? Because my wife is Colombian.'],['¿Cuánto cuesta?','How much does it cost?']]},
+{h:'Building questions',p:`<p>The easiest way: say a normal sentence with a rising tone. <b>¿Usted tiene hijos?</b> You can also flip the verb forward: <b>¿Tiene usted hijos?</b></p><p>Add a tag to check something: <b>¿cierto?</b> (right?), <b>¿no?</b>, or the very Colombian <b>¿sí o qué?</b> / <b>¿sí o no?</b></p>`,ex:[['Usted es de Cali, ¿cierto?','You’re from Cali, right?'],['¿Vamos mañana?','Shall we go tomorrow?']]},
+{h:'Lifelines when you’re lost',p:`<ul><li><b>No entiendo.</b>: I don’t understand.</li><li><b>¿Perdón? / ¿Cómo?</b>: Sorry? (to ask for a repeat). A bare <i>¿Qué?</i> can sound rude to elders.</li><li><b>Más despacio, por favor.</b>: More slowly, please.</li><li><b>¿Cómo se dice ___ en español?</b>: How do you say ___ in Spanish?</li><li><b>¿Qué significa ___?</b>: What does ___ mean?</li><li><b>Estoy aprendiendo español. Hablo un poquito.</b>: I’m learning Spanish. I speak a little.</li><li><b>¿Me corrige, por favor?</b>: Please correct me. Ask your family to do this. It’s the fastest way to improve.</li></ul>`,ex:[['¿Cómo se dice "fork" en español?','How do you say "fork" in Spanish?'],['Más despacio, por favor.','More slowly, please.'],['¿Me corrige si me equivoco?','Will you correct me if I make a mistake?']]},
+{h:'Conversation glue',p:`<p>These little words make you sound natural and buy you thinking time:</p><ul><li><b>Bueno…</b>: well… / OK.</li><li><b>Pues…</b>: well… (Colombians, especially Paisas, use it constantly).</li><li><b>O sea…</b>: I mean…</li><li><b>Entonces…</b>: so…</li><li><b>¿En serio?</b>: really?</li><li><b>Claro.</b>: of course.</li><li><b>¡Listo!</b>: OK / done / sounds good. Hugely Colombian.</li><li><b>¡Qué bien!</b>: how great!</li></ul>`,ex:[['Pues, no sé.','Well, I don’t know.'],['¿Nos vemos a las seis? ¡Listo!','See you at six? Sounds good!']]}],
+V:[['¿qué?','what?'],['¿quién?','who?'],['¿dónde?','where?'],['¿cuándo?','when?'],['¿cómo?','how? / sorry?'],['¿cuánto?','how much?'],['¿cuál?','which?'],['¿por qué?','why?'],['porque','because'],['no entiendo','I don’t understand'],['más despacio','more slowly'],['¿qué significa…?','what does … mean?'],['¿cierto?','right?'],['pues','well…'],['¡listo!','OK, done'],['claro','of course']],
+Q:[
+{k:'mc',q:'"Where?" is…',o:['¿Cuándo?','¿Dónde?','¿Cuánto?','¿Quién?'],a:1,why:'Dónde = where. Cuándo = when, cuánto = how much, quién = who.'},
+{k:'fill',q:'¿___ años tiene su abuela? (How many)',a:['cuántos'],acc:1,why:'Años is masculine plural, so "how many" is cuántos. Question words carry an accent.'},
+{k:'mc',q:'Which pair is correct?',o:['¿Porque? … Por qué.','¿Por qué? … Porque.','¿Porqué? … Porqué.'],a:1,why:'Asking why: ¿por qué? (two words, accent). Answering because: porque (one word, no accent).'},
+{k:'tr',q:'How do you say "fork" in Spanish?',a:['¿Cómo se dice fork en español?','¿Cómo se dice "fork" en español?'],why:'¿Cómo se dice…? = how is … said? Use it constantly with your family.'},
+{k:'ls',say:'Usted es de Atlanta, ¿cierto?',o:['You’re from Atlanta, right?','Is Atlanta far from here?','Are you going to Atlanta?'],a:0,why:'¿Cierto? at the end works like "right?" in English.'},
+{k:'mc',q:'You didn’t catch what your father-in-law said. The most polite reaction is…',o:['¿Qué?','¿Perdón?','¿Eh?'],a:1,why:'¿Perdón? or ¿Cómo? are polite. A bare ¿Qué? can sound abrupt, especially with elders.'},
+{k:'fill',q:'Más ___, por favor. (slowly)',a:['despacio'],why:'Despacio = slowly. Más despacio = more slowly.'},
+{k:'tr',q:'I am learning Spanish.',a:['Estoy aprendiendo español.','Aprendo español.','Yo estoy aprendiendo español.'],why:'Estar + aprendiendo describes something in progress. (Español is not capitalized in Spanish.)'},
+{k:'mc',q:'Your wife says "¿Salimos a las siete?" and you reply "¡Listo!" What did you say?',o:['I’m ready to fight','OK, sounds good','I’m smart'],a:1,why:'¡Listo! is the Colombian go-to for OK / agreed / done.'},
+{k:'ord',a:['¿Qué significa esta palabra?'],en:'What does this word mean?',why:'¿Qué significa…? = what does … mean? Esta palabra = this word.'}]},
+
+{t:'Likes, feelings & the body',s:'Gustar, tener expressions and how you feel',L:[
+{h:'Gustar works backwards',p:`<p>Spanish doesn’t say "I like coffee". It says "coffee pleases me": <b>Me gusta el café.</b></p><ul><li>One thing or an action: <b>me gusta</b> (Me gusta bailar.)</li><li>Several things: <b>me gustan</b> (Me gustan las arepas.)</li></ul><p>Change the small word in front for the person: <b>me</b> (me), <b>te</b> (you, tú), <b>le</b> (him, her, you usted), <b>nos</b> (us), <b>les</b> (them, you all). To name the person, add <b>a</b>: <b>A mi suegra le gusta bailar.</b></p><p><b>Encantar</b> (to love a thing) works the same way: <b>Me encanta Colombia.</b></p>`,ex:[['¿Le gusta el café?','Do you like coffee? (formal)'],['Me encantan las empanadas.','I love empanadas.'],['A mi esposa le gusta bailar.','My wife likes to dance.']]},
+{h:'Feelings',p:`<p>Feelings use <b>estar</b>, and the adjective matches the speaker (a man -o, a woman -a):</p><p><b>contento/a</b> (happy), <b>feliz</b> (happy), <b>cansado/a</b> (tired), <b>enfermo/a</b> (sick), <b>nervioso/a</b> (nervous), <b>preocupado/a</b> (worried), <b>triste</b> (sad), <b>emocionado/a</b> (excited).</p><p>Some feelings use <b>tener</b> + a noun where English uses "to be":</p><ul><li>tener <b>hambre</b> (be hungry), <b>sed</b> (thirsty), <b>frío</b> (cold), <b>calor</b> (hot), <b>sueño</b> (sleepy), <b>miedo</b> (scared), <b>razón</b> (right), <b>prisa</b> (in a hurry).</li><li>Use <b>mucho / mucha</b> for "very": tengo <b>mucha</b> hambre (hambre is feminine), tengo <b>mucho</b> frío.</li></ul>`,ex:[['Estoy muy contento de estar aquí.','I’m very happy to be here.'],['Tengo mucha hambre.','I’m very hungry.'],['Tiene razón.','You’re right.']]},
+{h:'Body and aches',p:`<p><b>Doler</b> (to hurt) works like gustar: <b>me duele</b> for one body part, <b>me duelen</b> for several.</p><p>la cabeza (head), el estómago (stomach), la espalda (back), la garganta (throat), los pies (feet), las manos (hands), los ojos (eyes).</p><p>Spanish uses <i>the</i>, not <i>my</i>, with body parts: <b>Me duele la cabeza</b>, not "mi cabeza".</p>`,ex:[['Me duele la cabeza.','My head hurts.'],['¿Le duelen los pies?','Do your feet hurt?']]}],
+V:[['me gusta','I like (one thing)'],['me gustan','I like (several things)'],['me encanta','I love (a thing)'],['contento','happy'],['cansado','tired'],['triste','sad'],['preocupado','worried'],['tener hambre','to be hungry'],['tener sed','to be thirsty'],['tener frío','to be cold'],['tener sueño','to be sleepy'],['tener razón','to be right'],['me duele','it hurts me'],['la cabeza','the head'],['la espalda','the back']],
+Q:[
+{k:'fill',q:'Me ___ las arepas. (gustar)',a:['gustan'],why:'Las arepas is plural, so the verb is gustan. The thing liked decides the verb, not the person.'},
+{k:'fill',q:'A mi esposa ___ gusta bailar.',a:['le'],why:'For him / her / usted use le. "A mi esposa" just clarifies who le refers to.'},
+{k:'mc',q:'"I’m hungry" is…',o:['Estoy hambre.','Soy hambriento.','Tengo hambre.'],a:2,why:'Hunger uses tener + noun: tengo hambre (literally "I have hunger").'},
+{k:'tr',q:'I like Colombia a lot.',a:['Me gusta mucho Colombia.','Me encanta Colombia.','Colombia me gusta mucho.'],why:'Me gusta + thing. Mucho goes after gusta. Me encanta also works and is even stronger.'},
+{k:'mc',q:'"I’m cold" (the weather) is…',o:['Estoy frío.','Tengo frío.','Soy frío.'],a:1,why:'Feeling cold is tener frío. Estoy frío would mean your body is cold to the touch, and soy frío means you’re a cold person.'},
+{k:'ls',say:'¿Le duele la cabeza?',o:['Does your head hurt?','Do you have a cold?','Are you tired?'],a:0,why:'Le duele = it hurts you (formal). La cabeza = the head.'},
+{k:'fill',q:'Caminamos mucho. Me ___ los pies. (doler)',a:['duelen'],why:'Los pies is plural, so the verb is duelen. Doler is o→ue, like poder.'},
+{k:'mc',q:'"We like the music" is…',o:['Nosotros gustamos la música.','Nos gusta la música.','Nos gustan la música.'],a:1,why:'Nos + gusta (one thing: la música). Never "nosotros gustamos".'},
+{k:'tr',q:'I am tired. (said by a man)',a:['Estoy cansado.','Estoy muy cansado.'],why:'Tiredness is a state, so it uses estar. A man says cansado, a woman cansada.'},
+{k:'ord',a:['A mi suegro le gusta el fútbol.'],en:'My father-in-law likes soccer.',why:'A + person + le + gusta + thing. Fútbol is soccer, a big topic with Colombian families.'}]},
+
+{t:'Talking about the past',s:'The preterite, plus a first look at “used to”',L:[
+{h:'Regular past tense (preterite)',p:`<p>The preterite is for completed actions: yesterday, last week, once.</p><table><tr><th></th><th>hablar</th><th>comer / vivir</th></tr><tr><td>yo</td><td>hablé</td><td>comí / viví</td></tr><tr><td>tú</td><td>hablaste</td><td>comiste / viviste</td></tr><tr><td>usted / él / ella</td><td>habló</td><td>comió / vivió</td></tr><tr><td>nosotros</td><td>hablamos</td><td>comimos / vivimos</td></tr><tr><td>ustedes / ellos</td><td>hablaron</td><td>comieron / vivieron</td></tr></table><p>The accent matters: <b>hablo</b> = I speak, <b>habló</b> = he spoke. Spelling changes: llegar → <b>llegué</b>, buscar → <b>busqué</b>.</p>`,ex:[['Ayer cociné arroz.','Yesterday I cooked rice.'],['¿Ya comió?','Have you eaten already?']]},
+{h:'The irregulars you’ll use daily',p:`<ul><li><b>ir</b> and <b>ser</b> share forms: fui, fuiste, fue, fuimos, fueron. Context tells you which: <i>Fui a Bogotá</i> (I went), <i>Fue increíble</i> (It was incredible).</li><li><b>tener:</b> tuve, tuviste, tuvo, tuvimos, tuvieron</li><li><b>estar:</b> estuve, estuviste, estuvo, estuvimos, estuvieron</li><li><b>hacer:</b> hice, hiciste, hizo, hicimos, hicieron</li><li><b>poder:</b> pude… <b>decir:</b> dije… <b>venir:</b> vine… <b>ver:</b> vi, viste, vio…</li></ul><p>These irregular forms have no accents.</p>`,ex:[['¿Qué hizo el fin de semana?','What did you do on the weekend?'],['Fuimos a la finca.','We went to the country house.'],['Tuve un buen día.','I had a good day.']]},
+{h:'Time words and "used to"',p:`<p><b>ayer</b> (yesterday), <b>anoche</b> (last night), <b>anteayer</b> (the day before yesterday), <b>la semana pasada</b> (last week), <b>el año pasado</b> (last year), <b>hace dos días</b> (two days ago), <b>ya</b> (already).</p><p>For background descriptions and things you <i>used to</i> do, Spanish uses a second past tense, the <b>imperfect</b>. Start with these: <b>era</b> (was), <b>había</b> (there was), <b>tenía</b> (had), <b>vivía</b> (lived), <b>iba</b> (used to go).</p><p><b>Cuando era niño, vivía en Florida.</b> (When I was a boy, I lived in Florida.) Your in-laws will ask about your childhood, so this sentence pattern is worth memorizing.</p>`,ex:[['Cuando era niño, vivía en Florida.','When I was a boy, I lived in Florida.'],['Hace dos años fuimos a Cartagena.','Two years ago we went to Cartagena.']]}],
+V:[['ayer','yesterday'],['anoche','last night'],['la semana pasada','last week'],['el año pasado','last year'],['hace… días','… days ago'],['ya','already'],['fui','I went / I was'],['fue','it was / he went'],['hice','I did / made'],['tuve','I had'],['estuve','I was (state)'],['dije','I said'],['vi','I saw'],['era','was (background)'],['la finca','country house / farm']],
+Q:[
+{k:'fill',q:'Ayer yo ___ arroz. (cocinar)',a:['cociné'],acc:1,why:'Yo preterite of -ar verbs ends in -é. Without the accent, cocine is a different form.'},
+{k:'fill',q:'Anoche nosotros ___ a la casa de mi suegra. (ir)',a:['fuimos'],why:'Ir in the preterite: fui, fuiste, fue, fuimos, fueron.'},
+{k:'mc',q:'"She ate" is…',o:['come','comió','comí','comía'],a:1,why:'Comió = she / he / you (usted) ate. Comí = I ate. Come = she eats.'},
+{k:'tr',q:'Yesterday I worked a lot.',a:['Ayer trabajé mucho.','Ayer yo trabajé mucho.','Trabajé mucho ayer.'],why:'Trabajé (with accent) = I worked. Ayer can go at the start or end.'},
+{k:'ls',say:'¿Qué hizo el fin de semana?',o:['What are you doing this weekend?','What did you do on the weekend?','What do you do on weekends?'],a:1,why:'Hizo is the preterite of hacer for usted / él / ella: did.'},
+{k:'mc',q:'Why does "Cuando era niño, vivía en Atlanta" use era / vivía instead of fui / viví?',o:['It’s a mistake','They describe background or habitual past (the imperfect)','They’re the future tense'],a:1,why:'The imperfect describes ongoing background states and things that used to happen. The preterite is for completed events.'},
+{k:'fill',q:'¿Tú ___ la película? (ver)',a:['viste'],why:'Ver in the preterite: vi, viste, vio, vimos, vieron.'},
+{k:'mc',q:'"I had a good day" is…',o:['Tuve un buen día.','Tení un buen día.','Tengo un buen día.'],a:0,why:'Tener is irregular in the preterite: tuve, tuviste, tuvo…'},
+{k:'ord',a:['La semana pasada visitamos a la familia.','Visitamos a la familia la semana pasada.'],en:'Last week we visited the family.',why:'Visitamos can be present or past; la semana pasada makes it past. Note the personal a before la familia.'},
+{k:'tr',q:'We arrived late.',a:['Llegamos tarde.','Nosotros llegamos tarde.'],why:'Llegamos is both present and past for nosotros; context decides.'}]},
+
+{t:'Plans, time & holidays',s:'The future with “ir a”, telling time, and Colombian Christmas',L:[
+{h:'The easy future: ir a + verb',p:`<p>The most common way to talk about the future: <b>voy / vas / va / vamos / van + a + infinitive</b>.</p><p><b>Voy a llamar a mi suegra.</b> (I’m going to call my mother-in-law.) <b>¿Qué van a hacer mañana?</b></p><p>Other ways to talk about plans: <b>quiero</b> + verb (I want to), <b>pienso</b> + verb (I plan to), <b>tengo que</b> + verb (I have to).</p><p>Time words: <b>mañana</b> (tomorrow), <b>pasado mañana</b> (day after tomorrow), <b>la próxima semana</b> (next week), <b>el fin de semana</b> (weekend), <b>más tarde</b> (later), <b>ahorita</b> (in a bit; see chapter 12).</p>`,ex:[['Vamos a viajar a Colombia.','We’re going to travel to Colombia.'],['Pienso aprender a bailar.','I plan to learn to dance.']]},
+{h:'Days, months and the time',p:`<p><b>Days</b> (lowercase): lunes, martes, miércoles, jueves, viernes, sábado, domingo. "On Monday" = <b>el lunes</b>.</p><p><b>Months:</b> enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. Dates: <b>el 24 de diciembre</b>.</p><p><b>Time:</b> ¿Qué hora es? <b>Es la una</b> (1:00), <b>son las dos</b> (2:00), <b>son las tres y media</b> (3:30), <b>son las cuatro y cuarto</b> (4:15), <b>son las cinco menos cuarto</b> (4:45). <b>A las ocho</b> = at eight. Colombians often say <b>de la mañana / de la tarde / de la noche</b> instead of a.m. / p.m.</p>`,ex:[['¿A qué hora es la cena?','What time is dinner?'],['A las siete de la noche.','At seven p.m.'],['El sábado vamos a cenar juntos.','On Saturday we’re having dinner together.']]},
+{h:'Christmas and New Year in Colombia',p:`<p>December is the biggest family season in Colombia. Customs vary by family and region, but these are widespread:</p><ul><li><b>El Día de las Velitas</b> (Dec 7): candles and lanterns light up houses to start the season.</li><li><b>La novena de aguinaldos</b> (Dec 16–24): nine evenings of prayers and <b>villancicos</b> (carols), with <b>natilla</b> and <b>buñuelos</b>.</li><li><b>La Nochebuena</b> (Dec 24): the main celebration. Families gather at night and open gifts around midnight.</li><li><b>Año Nuevo</b>: some families eat 12 grapes at midnight or run around the block with a suitcase for a year of travel.</li><li>Greetings: <b>¡Feliz Navidad!</b> <b>¡Próspero año nuevo!</b> <b>¡Feliz año!</b> <b>Que tengan una feliz Navidad.</b></li></ul>`,ex:[['¡Feliz Navidad a todos!','Merry Christmas, everyone!'],['¿Vamos a la novena esta noche?','Are we going to the novena tonight?'],['¡Feliz año, suegra!','Happy New Year, mother-in-law!']]}],
+V:[['voy a…','I’m going to…'],['mañana','tomorrow'],['pasado mañana','day after tomorrow'],['la próxima semana','next week'],['el fin de semana','the weekend'],['más tarde','later'],['lunes','Monday'],['viernes','Friday'],['sábado','Saturday'],['domingo','Sunday'],['¿qué hora es?','what time is it?'],['y media','half past'],['la Navidad','Christmas'],['la Nochebuena','Christmas Eve'],['¡feliz año!','happy New Year!']],
+Q:[
+{k:'fill',q:'Mañana yo ___ a cocinar. (ir)',a:['voy'],why:'Ir a + infinitive. Yo form of ir is voy.'},
+{k:'tr',q:'We are going to travel to Colombia.',a:['Vamos a viajar a Colombia.','Nosotros vamos a viajar a Colombia.'],why:'Vamos a + viajar. The second a means "to" the place.'},
+{k:'mc',q:'"What time is it?" is…',o:['¿Qué tiempo es?','¿Qué hora es?','¿Cuántas horas son?'],a:1,why:'Hora = hour / clock time. Tiempo means time in general, or weather.'},
+{k:'fill',q:'3:30 = Son las tres y ___.',a:['media'],why:'Y media = and a half: half past.'},
+{k:'mc',q:'"Es la una" means…',o:['It’s one o’clock','It’s one hour long','It’s raining'],a:0,why:'One o’clock is singular: es la una. Every other hour uses son las…'},
+{k:'ls',say:'¿Qué van a hacer el veinticuatro?',o:['What did you all do on the 24th?','What are you all going to do on the 24th?','Where are you going on the 24th?'],a:1,why:'Van a hacer = are going to do. El veinticuatro (Dec 24) is the big Christmas Eve celebration.'},
+{k:'mc',q:'What is the novena de aguinaldos?',o:['A New Year’s dance','Nine evenings of prayers and carols before Christmas','A Christmas dinner on the 25th'],a:1,why:'The novena runs December 16–24, with prayers, villancicos (carols), natilla and buñuelos.'},
+{k:'tr',q:'See you next week.',a:['Nos vemos la próxima semana.','Nos vemos la otra semana.','Hasta la próxima semana.'],why:'La próxima semana = next week. Colombians also say la otra semana.'},
+{k:'mc',q:'"Monday" is…',o:['martes','lunes','domingo','jueves'],a:1,why:'Lunes = Monday. Martes = Tuesday, jueves = Thursday, domingo = Sunday.'},
+{k:'ord',a:['El sábado vamos a cenar juntos.','Vamos a cenar juntos el sábado.'],en:'On Saturday we’re going to have dinner together.',why:'El sábado = on Saturday (no word for "on"). Vamos a + cenar = we’re going to have dinner.'}]},
+
+{t:'Real Colombian Spanish',s:'Slang, diminutives and a full family visit',L:[
+{h:'Words you’ll hear at every family gathering',p:`<ul><li><b>chévere / bacano</b>: cool, great. <i>¡Qué chévere!</i></li><li><b>parce / parcero</b>: buddy (from Medellín, now everywhere among younger people).</li><li><b>¡De una!</b>: absolutely / let’s do it right now.</li><li><b>¡Hágale!</b>: go for it / go ahead.</li><li><b>¡Qué pena!</b>: sorry / how embarrassing. Used all the time as "excuse me": <i>Qué pena con usted</i> = I’m so sorry to bother you.</li><li><b>la plata</b>: money. <b>la rumba / rumbear</b>: party / to party.</li><li><b>el guayabo</b>: a hangover. <b>mamar gallo</b>: to joke around, tease.</li><li><b>estar amañado</b>: to feel at home, comfortable somewhere.</li><li><b>ahorita</b>: in a little while. It can mean five minutes or three hours.</li><li><b>mono / mona</b>: a blond or light-haired person, a common nickname for foreigners.</li></ul><p>Slang varies by region and generation. Listen to what your wife’s family actually uses and copy them.</p>`,ex:[['¡Qué chévere!','How cool!'],['Qué pena con usted.','I’m so sorry (to bother you).'],['Estoy muy amañado aquí.','I feel right at home here.']]},
+{h:'Diminutives: the secret to sounding warm',p:`<p>Colombians add <b>-ito / -ita</b> to almost everything to sound friendly and soft: un <b>poquito</b> (a little bit), <b>cafecito</b>, <b>juguito</b>, <b>ahorita</b>.</p><p>After a t, Colombians often use <b>-ico</b>: <b>un momentico</b> (just a moment), <b>un ratico</b> (a little while), <b>un tintico</b>.</p><p>Using these will instantly make you sound less like a textbook and more like family.</p>`,ex:[['Espere un momentico.','Just a moment.'],['¿Le provoca un tintico?','Would you like a little coffee?']]},
+{h:'Putting it all together: a visit to the in-laws',p:`<p>Read the dialogue below, then play each line and say it out loud after the audio. Try covering the English.</p>`,ex:[['¡Buenas! ¿Cómo está, doña Gloria?','Hi! How are you, doña Gloria?'],['Muy bien, mijo, ¿y usted? Siga, siga.','Very well, dear, and you? Come in, come in.'],['Bien, gracias. ¡Qué rico huele!','Good, thanks. It smells delicious!'],['Hice ajiaco. ¿Le provoca un tintico mientras tanto?','I made ajiaco. Would you like a little coffee meanwhile?'],['Sí, gracias, muy amable. ¿Puedo ayudar en algo?','Yes, thank you, that’s kind. Can I help with anything?'],['No, tranquilo, siéntese. ¿Cómo va el español?','No, relax, sit down. How’s the Spanish going?'],['Poco a poco. Estoy aprendiendo mucho.','Little by little. I’m learning a lot.'],['¡Qué chévere! Habla muy bien.','How great! You speak very well.']]},
+{h:'Halfway there',p:`<p>Chapters 1–12 cover everyday family conversation. Take the Month 3 checkpoint next, then months 4–6 take you to real storytelling, politeness and heart-to-hearts. Habits to build now:</p><ul><li>Pick one meal a day where your household speaks only Spanish.</li><li>Watch Colombian shows with Spanish subtitles. Hearing real accents trains your ear faster than anything else.</li><li>Call or voice-message your in-laws once a week, even for two minutes.</li><li>Keep your review deck going daily. Ten minutes a day beats two hours on Sunday.</li></ul>`,ex:[['Poco a poco se llega lejos.','Little by little, you go far.']]}],
+V:[['chévere','cool, great'],['bacano','cool, awesome'],['parce','buddy'],['¡de una!','absolutely! right away!'],['¡hágale!','go for it!'],['¡qué pena!','sorry / how embarrassing'],['la plata','money'],['rumbear','to party'],['el guayabo','hangover'],['estar amañado','to feel at home'],['ahorita','in a little while'],['un momentico','just a moment'],['siga','come in (Colombian)'],['tranquilo','relax, don’t worry'],['poco a poco','little by little']],
+Q:[
+{k:'mc',q:'Your brother-in-law says your new car is "muy chévere". He means…',o:['It’s very cheap','It’s really cool','It’s very old'],a:1,why:'Chévere = cool / great. It’s used constantly in Colombia.'},
+{k:'mc',q:'You bump into someone at a party and say "¡Qué pena con usted!" You said…',o:['What a pain you are!','I’m so sorry!','What a shame for you!'],a:1,why:'In Colombia, qué pena expresses embarrassment or apology, a polite "I’m so sorry / excuse me".'},
+{k:'ls',say:'¿Vamos a rumbear esta noche? ¡De una!',o:['Are we going to party tonight? Absolutely!','Are we eating tonight? Maybe.','Are we working tonight? No way!'],a:0,why:'Rumbear = to go out partying. ¡De una! = absolutely, let’s do it.'},
+{k:'mc',q:'"Plata" in everyday Colombian speech means…',o:['Silver only','Money','A plate'],a:1,why:'Plata literally means silver, but day to day it means money.'},
+{k:'fill',q:'Espere un ___, ya vengo. (just a moment, Colombian style)',a:['momentico','momentito','momento'],why:'Colombians say un momentico. Momentito and momento are also correct, but momentico sounds local.'},
+{k:'tr',q:'I feel at home here.',a:['Estoy amañado aquí.','Estoy muy amañado aquí.','Me siento amañado aquí.','Me siento como en casa aquí.','Me siento como en casa.','Aquí me siento como en casa.','Estoy amañado acá.'],why:'Estar amañado is the Colombian way to say you feel comfortable and at home somewhere. Me siento como en casa is the general Spanish version.'},
+{k:'mc',q:'"Guayabo" (besides being a guava tree) means…',o:['A hangover','A party','A nickname for grandpa'],a:0,why:'Tener guayabo = to be hungover. Expect jokes about it on January 1st.'},
+{k:'mc',q:'Your wife says "Ahorita salimos." When will you leave?',o:['Right this second','Sometime soon, maybe in a while','Never'],a:1,why:'Ahorita means "in a little bit", and in practice it can stretch quite a long time.'},
+{k:'ord',a:['¿Le provoca un tintico?'],en:'Would you like a little coffee?',why:'¿Le provoca…? = do you feel like…? Tintico = tinto with the Colombian -ico diminutive.'},
+{k:'tr',q:'Thanks for everything, see you soon.',a:['Gracias por todo, nos vemos pronto.','Gracias por todo, hasta pronto.','Muchas gracias por todo, nos vemos pronto.'],why:'Gracias por todo = thanks for everything. Nos vemos pronto / hasta pronto = see you soon.'}]},
+
+{t:'Object pronouns',s:'Me, te, lo, la, le: replacing nouns like a native',L:[
+{h:'It, him, her: lo / la / los / las',p:`<p>Direct object pronouns replace the thing or person that receives the action, so you don’t repeat it.</p><table><tr><th>Spanish</th><th>English</th></tr><tr><td>lo</td><td>it / him / you (usted, male)</td></tr><tr><td>la</td><td>it / her / you (usted, female)</td></tr><tr><td>los / las</td><td>them / you all</td></tr></table><p>Match the noun’s gender: <b>¿Tiene las llaves? Sí, las tengo.</b> (Do you have the keys? Yes, I have them.)</p><p><b>Placement:</b> before a conjugated verb (<b>Lo compré</b>), or attached to the end of an infinitive or -ando/-iendo form (<b>Voy a comprarlo</b> = <b>Lo voy a comprar</b>, both correct).</p>`,ex:[['¿Y el regalo? Lo tengo aquí.','And the gift? I have it here.'],['Voy a llamarla mañana.','I’m going to call her tomorrow.']]},
+{h:'To / for someone: me, te, le, nos, les',p:`<p>Indirect object pronouns say <i>to whom</i> or <i>for whom</i>: <b>me</b> (to me), <b>te</b> (to you, tú), <b>le</b> (to him, her, you usted), <b>nos</b> (to us), <b>les</b> (to them, you all).</p><p>Spanish usually keeps the pronoun even when the person is named: <b>Le doy un regalo a mi suegra.</b> The "le" looks redundant, but it’s normal.</p><p>You already know these from <b>¿Me regala…?</b>, <b>¿Me pasa la sal?</b> and <b>me gusta</b>.</p>`,ex:[['Le doy un regalo a mi suegra.','I’m giving my mother-in-law a gift.'],['¿Me puede ayudar?','Can you help me?']]},
+{h:'Both at once: se lo',p:`<p>When you use both, the "to whom" pronoun comes first: <b>Me lo da</b> (he gives it to me), <b>Te la compro</b> (I’ll buy it for you).</p><p>One rule: <b>le</b> or <b>les</b> followed by lo/la/los/las turns into <b>se</b>. Say <b>Se lo di</b> (I gave it to him/her), never <i>le lo di</i>.</p>`,ex:[['¿Le diste el regalo? Sí, se lo di.','Did you give her the gift? Yes, I gave it to her.'],['¿Me lo regala?','Can I have it? (Colombian)']]},
+{h:'With me, for you: conmigo, contigo',p:`<p>After a preposition (para, de, sin…) use <b>mí</b> (with accent), <b>ti</b> (no accent), <b>usted, él, ella, nosotros, ustedes, ellos</b>.</p><p>With <b>con</b> there are two special forms: <b>conmigo</b> (with me) and <b>contigo</b> (with you).</p>`,ex:[['¿Quiere venir conmigo?','Do you want to come with me?'],['Esto es para ti, mi amor.','This is for you, my love.']]}],
+V:[['lo / la','it, him / it, her'],['los / las','them'],['me','me, to me'],['te','you, to you'],['le','to him/her/you'],['nos','us, to us'],['les','to them / you all'],['se lo','it to him/her'],['conmigo','with me'],['contigo','with you'],['para mí','for me'],['el regalo','the gift'],['las llaves','the keys'],['dar','to give'],['te quiero','I love you']],
+Q:[
+{k:'mc',q:'¿Tienes el regalo? Sí, ___ tengo.',o:['la','lo','le','los'],a:1,why:'Regalo is masculine singular, so it becomes lo.'},
+{k:'fill',q:'¿Y las arepas? ___ compré ayer.',a:['las'],why:'Arepas is feminine plural, so it becomes las, placed before the conjugated verb.'},
+{k:'mc',q:'Which correctly says "I’m going to call her"?',o:['Voy a llamarla.','La voy a llamar.','Both are correct'],a:2,why:'With an infinitive, the pronoun can go before the conjugated verb or attach to the infinitive. Both are equally natural.'},
+{k:'fill',q:'___ doy un regalo a mi suegra. (to her)',a:['le'],why:'Le = to him / her / you. Spanish keeps le even when "a mi suegra" names the person.'},
+{k:'mc',q:'"Se lo di" means…',o:['I gave it to him / her','He gave it to me','I gave myself it'],a:0,why:'Le + lo becomes se lo. Di = I gave (preterite of dar).'},
+{k:'tr',q:'Can you help me? (formal)',a:['¿Me puede ayudar?','¿Puede ayudarme?','¿Me ayuda?','¿Me podría ayudar?','¿Podría ayudarme?'],why:'Me = me (the object). It can go before puede or attach to ayudar.'},
+{k:'ls',say:'¿Quiere venir conmigo?',o:['Do you want to come with me?','Do you want to come with us?','Do you want me to come?'],a:0,why:'Conmigo is the special form for "with me".'},
+{k:'mc',q:'"For me" is…',o:['para me','para mí','para mi','para yo'],a:1,why:'After prepositions use mí, with an accent. Without the accent, mi means "my".'},
+{k:'ord',a:['Se lo voy a dar mañana.','Mañana se lo voy a dar.'],en:'I’m going to give it to him tomorrow.',why:'Se (to him) + lo (it) go before voy. Le lo is never used: it always becomes se lo.'},
+{k:'tr',q:'I love you. (to your wife)',a:['Te quiero.','Te amo.','Te quiero mucho.','Te amo mucho.'],why:'Te = you, as the object. Te quiero is the everyday "I love you"; te amo is deeper and more intense.'}]},
+
+{t:'Reflexive verbs & daily routine',s:'Me levanto, me baño, me voy',L:[
+{h:'Doing it to yourself',p:`<p>Reflexive verbs show an action done to yourself. In the dictionary they end in <b>-se</b>: levantarse (to get up, literally "to raise oneself").</p><table><tr><th></th><th>levantarse</th></tr><tr><td>yo</td><td>me levanto</td></tr><tr><td>tú</td><td>te levantas</td></tr><tr><td>usted / él / ella</td><td>se levanta</td></tr><tr><td>nosotros</td><td>nos levantamos</td></tr><tr><td>ustedes / ellos</td><td>se levantan</td></tr></table><p>You’ve known one since day one: <b>me llamo</b> (I call myself).</p>`,ex:[['Me llamo David.','My name is David.'],['¿A qué hora se levanta?','What time do you get up?']]},
+{h:'Your day',p:`<ul><li><b>despertarse</b> (e→ie): wake up. Me despierto.</li><li><b>levantarse</b>: get up</li><li><b>bañarse</b>: shower. Colombians say bañarse far more than ducharse.</li><li><b>vestirse</b> (e→i): get dressed. Me visto.</li><li><b>lavarse los dientes</b>: brush your teeth (Spanish uses "the", not "my")</li><li><b>sentarse</b> (e→ie): sit down</li><li><b>acostarse</b> (o→ue): go to bed. Me acuesto.</li></ul><p>Frequency words: <b>todos los días</b> (every day), <b>siempre</b> (always), <b>a veces</b> (sometimes), <b>casi nunca</b> (almost never), <b>por la mañana / tarde / noche</b>.</p>`,ex:[['Me levanto a las seis todos los días.','I get up at six every day.'],['Primero me baño y luego desayuno.','First I shower and then I have breakfast.']]},
+{h:'When -se changes the meaning',p:`<ul><li><b>ir</b> (go) → <b>irse</b> (leave): <b>Me voy.</b> I’m leaving. <b>¿Ya se va?</b> Are you leaving already?</li><li><b>dormir</b> (sleep) → <b>dormirse</b> (fall asleep)</li><li><b>quedar</b> (be located) → <b>quedarse</b> (stay): <b>Me quedo en casa.</b></li><li><b>sentir</b> (feel something) → <b>sentirse</b> (feel a certain way): <b>Me siento bien.</b></li></ul><p>With nos / se, these verbs can also mean "each other": <b>Nos queremos mucho</b> (we love each other a lot).</p>`,ex:[['Bueno, me voy. ¡Chao!','OK, I’m off. Bye!'],['Hoy me quedo en casa.','Today I’m staying home.']]}],
+V:[['levantarse','to get up'],['despertarse','to wake up'],['bañarse','to shower / bathe'],['vestirse','to get dressed'],['acostarse','to go to bed'],['sentarse','to sit down'],['irse','to leave'],['quedarse','to stay'],['sentirse','to feel'],['dormirse','to fall asleep'],['todos los días','every day'],['a veces','sometimes'],['siempre','always'],['casi nunca','almost never'],['me voy','I’m leaving']],
+Q:[
+{k:'fill',q:'Yo ___ a las seis. (levantarse, both words)',a:['me levanto'],why:'Reflexive verbs need the matching pronoun: yo → me levanto.'},
+{k:'mc',q:'"¡Me voy!" means…',o:['I’m going to go','I’m leaving!','I see myself'],a:1,why:'Irse means to leave. Me voy is how you announce you’re heading out.'},
+{k:'fill',q:'Mi esposa ___ llama Carolina.',a:['se'],why:'Llamarse is reflexive: ella se llama.'},
+{k:'tr',q:'I go to bed late.',a:['Me acuesto tarde.','Yo me acuesto tarde.'],why:'Acostarse is o→ue and reflexive: me acuesto.'},
+{k:'mc',q:'Colombians usually say ___ for taking a shower.',o:['ducharse','bañarse','lavarse'],a:1,why:'In Colombia, bañarse is the everyday word for showering. Ducharse is understood but less common.'},
+{k:'ls',say:'¿A qué hora se levanta usted?',o:['What time do you get up?','What time do you go to bed?','What time do you leave?'],a:0,why:'Se levanta = you get up (usted).'},
+{k:'mc',q:'"We love each other" is…',o:['Nos queremos.','Nosotros queremos.','Se quieren.'],a:0,why:'Nos + verb can mean "each other". Nosotros queremos alone just means "we want".'},
+{k:'fill',q:'Hoy ___ quedo en casa. (I’m staying)',a:['me'],why:'Quedarse (to stay) is reflexive: me quedo.'},
+{k:'mc',q:'Your father-in-law says "Siéntese, por favor." He means…',o:['Feel better, please','Sit down, please','Stand up, please'],a:1,why:'Siéntese is the usted command of sentarse. Don’t confuse it with sentirse (to feel).'},
+{k:'ord',a:['Nosotros nos acostamos a las diez.'],en:'We go to bed at ten.',why:'Nosotros + nos + acostamos. Nosotros doesn’t change the stem (acostamos, not acuestamos).'}]},
+
+{t:'Telling stories',s:'Preterite vs. imperfect in real conversation',L:[
+{h:'The imperfect, fully',p:`<table><tr><th></th><th>hablar</th><th>comer / vivir</th></tr><tr><td>yo</td><td>hablaba</td><td>comía</td></tr><tr><td>tú</td><td>hablabas</td><td>comías</td></tr><tr><td>usted / él / ella</td><td>hablaba</td><td>comía</td></tr><tr><td>nosotros</td><td>hablábamos</td><td>comíamos</td></tr><tr><td>ustedes / ellos</td><td>hablaban</td><td>comían</td></tr></table><p>Only three irregulars: <b>ser</b> (era, eras, era, éramos, eran), <b>ir</b> (iba, ibas, iba, íbamos, iban), <b>ver</b> (veía…).</p>`,ex:[['Cuando era niño, jugaba béisbol.','When I was a boy, I used to play baseball.'],['Íbamos a la playa todos los veranos.','We used to go to the beach every summer.']]},
+{h:'Which past do I use?',p:`<p>Think of a movie. The <b>imperfect</b> sets the scene; the <b>preterite</b> is the action.</p><table><tr><th>Imperfect</th><th>Preterite</th></tr><tr><td>Background and description: <i>Hacía sol.</i></td><td>Completed events: <i>Llegamos a las seis.</i></td></tr><tr><td>Habits, "used to": <i>Siempre comíamos juntos.</i></td><td>A sequence of events: <i>Comimos, bailamos y nos fuimos.</i></td></tr><tr><td>Ongoing, "was -ing": <i>Ella cocinaba.</i></td><td>A specific moment or number of times: <i>Fui dos veces.</i></td></tr><tr><td>Time and age in the past: <i>Eran las ocho. Tenía diez años.</i></td><td>Sudden changes: <i>De repente, se fue la luz.</i></td></tr></table>`,ex:[['Eran las ocho y llovía mucho.','It was eight o’clock and it was raining hard.'],['De repente, se fue la luz.','Suddenly, the power went out.']]},
+{h:'Interrupted actions',p:`<p>The most common pattern in stories: something was happening (imperfect) when something else happened (preterite).</p><p><b>Cuando llegué, ella estaba cocinando.</b> (When I arrived, she was cooking.) <b>Estaba durmiendo cuando sonó el teléfono.</b></p><p><b>Mientras</b> (while) usually takes the imperfect: <b>Mientras ella cocinaba, yo ponía la mesa.</b></p>`,ex:[['Estaba durmiendo cuando sonó el teléfono.','I was sleeping when the phone rang.'],['Mientras ella cocinaba, yo ponía la mesa.','While she cooked, I set the table.']]},
+{h:'Story connectors',p:`<p><b>primero</b> (first), <b>luego / después</b> (then, after), <b>entonces</b> (so, then), <b>de repente</b> (suddenly), <b>al final</b> (in the end), <b>por eso</b> (that’s why), <b>resulta que…</b> (it turns out…, a classic way Colombians start a story).</p>`,ex:[['Resulta que conocí a Carolina en Atlanta.','It turns out I met Carolina in Atlanta.'],['Al final, todo salió bien.','In the end, everything turned out fine.']]}],
+V:[['era','was (description)'],['iba','used to go / was going'],['tenía','had / used to have'],['hacía sol','it was sunny'],['llovía','it was raining'],['mientras','while'],['de repente','suddenly'],['primero','first'],['luego','then'],['después','after, later'],['al final','in the end'],['por eso','that’s why'],['resulta que','it turns out that'],['conocí','I met (first time)'],['se fue la luz','the power went out']],
+Q:[
+{k:'fill',q:'Cuando era niño, ___ en Florida. (vivir, a lasting situation)',a:['vivía'],why:'Background and lasting situations in the past use the imperfect: vivía.'},
+{k:'mc',q:'Ayer ___ a casa a las seis. (llegar)',o:['llegué','llegaba'],a:0,why:'A single completed event at a specific time uses the preterite: llegué.'},
+{k:'mc',q:'Why is "Eran las ocho y llovía" in the imperfect?',o:['It sets the scene: time and weather','It’s a sequence of events','It’s a sudden change'],a:0,why:'Time and weather in the past are background description, so they use the imperfect.'},
+{k:'fill',q:'Yo ___ cuando sonó el teléfono. (dormir, was sleeping)',a:['dormía','estaba durmiendo'],why:'The action in progress (sleeping) is imperfect; the interruption (sonó) is preterite.'},
+{k:'tr',q:'When I was young, I played baseball. (habitually)',a:['Cuando era joven, jugaba béisbol.','Cuando era niño, jugaba béisbol.','Cuando era joven jugaba al béisbol.','Cuando era pequeño, jugaba béisbol.'],why:'Era for the background (when I was young), jugaba for the habit (used to play).'},
+{k:'mc',q:'Mi suegra ___ muy bonita de joven.',o:['fue','era'],a:1,why:'Describing how someone was over a period of time uses the imperfect: era.'},
+{k:'ls',say:'De repente, se fue la luz.',o:['Suddenly, the power went out.','Suddenly, the light came on.','Then the light got better.'],a:0,why:'Irse la luz is how Colombians say the power went out. De repente = suddenly, which triggers the preterite.'},
+{k:'mc',q:'"Ella iba al mercado todos los sábados" means…',o:['She went to the market on Saturday','She used to go to the market every Saturday','She will go to the market on Saturdays'],a:1,why:'Iba + todos los sábados describes a habit: used to go.'},
+{k:'ord',a:['Cuando llegué, ella estaba cocinando.','Ella estaba cocinando cuando llegué.'],en:'When I arrived, she was cooking.',why:'Llegué (preterite) interrupts estaba cocinando (in progress).'},
+{k:'fill',q:'Primero comimos y ___ bailamos. (then)',a:['luego','después','entonces'],why:'Luego, después and entonces all work as "then" in a sequence.'}]},
+
+{t:'Commands',s:'Siga, siéntese, tranquilo: what you’ll hear and say',L:[
+{h:'Usted commands (you’ll hear these constantly)',p:`<p>Take the yo form, drop the -o, and swap the vowel: <b>-ar → -e</b>, <b>-er / -ir → -a</b>.</p><ul><li>hablar → hablo → <b>hable</b></li><li>comer → como → <b>coma</b></li><li>venir → vengo → <b>venga</b></li><li>seguir → sigo → <b>siga</b> (come in / go ahead)</li><li>decir → digo → <b>diga</b></li></ul><p>Irregular: <b>ir → vaya</b>, <b>ser → sea</b>, <b>dar → dé</b>, <b>estar → esté</b>, <b>saber → sepa</b>. For ustedes, add -n: <b>sigan</b>, <b>vengan</b>.</p>`,ex:[['¡Siga, siga, está en su casa!','Come in, come in, make yourself at home!'],['Venga, le muestro la casa.','Come, I’ll show you the house.']]},
+{h:'Where the pronouns go',p:`<p><b>Positive commands:</b> pronouns attach to the end, and an accent is added to keep the stress: <b>siéntese</b>, <b>dígame</b>, <b>ayúdeme</b>, <b>regáleme</b>.</p><p><b>Negative commands:</b> pronouns go before the verb: <b>no se preocupe</b>, <b>no me diga</b> (no way! / you don’t say).</p>`,ex:[['Dígame, ¿en qué le puedo ayudar?','Tell me, how can I help you?'],['No se preocupe.','Don’t worry.']]},
+{h:'Tú commands',p:`<p><b>Positive:</b> use the él / ella form: <b>habla</b>, <b>come</b>, <b>llama</b>. Irregular: <b>ven</b> (come), <b>ten</b> (have/take), <b>ve</b> (go), <b>di</b> (say), <b>haz</b> (do), <b>pon</b> (put), <b>sal</b> (leave), <b>sé</b> (be).</p><p><b>Negative:</b> use the usted command + s: <b>no hables</b>, <b>no comas</b>, <b>no vengas</b>.</p><p>Pronouns attach the same way: <b>llámame</b>, <b>no me llames</b>.</p>`,ex:[['¡Ven acá, mi amor!','Come here, my love!'],['Llámame cuando llegues.','Call me when you get there.']]},
+{h:'Sounding polite',p:`<p>Colombians soften orders a lot. Instead of a bare command, use <b>por favor</b>, a question (<b>¿Me pasa…?</b>), <b>regáleme</b>, or <b>hágame un favor…</b>. Common friendly commands: <b>¡Tranquilo!</b> (relax), <b>¡Cuídese!</b> (take care), <b>¡Mire!</b> (look), <b>¡Oiga!</b> (hey, listen), <b>¡Hágale!</b> (go for it).</p>`,ex:[['Regáleme un minuto, por favor.','Give me a minute, please.'],['¡Cuídese mucho!','Take good care!']]}],
+V:[['siga','come in / go ahead'],['venga','come (usted)'],['siéntese','sit down (usted)'],['dígame','tell me'],['no se preocupe','don’t worry'],['mire','look'],['oiga','hey, listen'],['ven','come (tú)'],['dime','tell me (tú)'],['llámame','call me (tú)'],['espere','wait (usted)'],['cuídese','take care'],['tranquilo','relax'],['¡no me diga!','you don’t say!']],
+Q:[
+{k:'mc',q:'Your mother-in-law opens the door: "¡Siga, siga!" What should you do?',o:['Leave','Come in','Wait outside'],a:1,why:'Siga (from seguir) is the Colombian way to say come in / go ahead.'},
+{k:'fill',q:'___ , por favor. (sentarse, usted)',a:['siéntese'],why:'Usted command of sentarse: siente + se = siéntese, with an accent to keep the stress.'},
+{k:'mc',q:'The usted command of hablar is…',o:['habla','hable','hablas','hablé'],a:1,why:'-ar verbs swap to -e for usted commands: hable.'},
+{k:'fill',q:'No se ___, todo está bien. (preocupar)',a:['preocupe'],why:'Negative command: no se preocupe. The pronoun goes before the verb.'},
+{k:'tr',q:'Call me tomorrow. (tú)',a:['Llámame mañana.','Mañana llámame.'],why:'Tú command = él form (llama) + me attached, with an accent: llámame.'},
+{k:'mc',q:'The tú command of venir is…',o:['viene','venga','ven','vienes'],a:2,why:'Venir has the short irregular tú command ven: ¡Ven acá!'},
+{k:'ls',say:'Dígame, ¿en qué le puedo ayudar?',o:['Tell me, how can I help you?','Say it again, please.','Tell me where you’re going.'],a:0,why:'Dígame = tell me (usted). ¿En qué le puedo ayudar? = how can I help you?'},
+{k:'mc',q:'"Don’t eat that" (tú) is…',o:['No come eso.','No comas eso.','No coma eso.'],a:1,why:'Negative tú commands use the usted form + s: no comas.'},
+{k:'tr',q:'Take care! (formal)',a:['¡Cuídese!','¡Cuídese mucho!'],why:'Cuidarse (take care of yourself) → usted command cuide + se = cuídese.'},
+{k:'ord',a:['Regáleme un minuto, por favor.'],en:'Give me a minute, please.',why:'Regalar + me attached = regáleme. A very Colombian, polite request.'}]},
+
+{t:'Por vs. para & small words',s:'The prepositions that trip everyone up',L:[
+{h:'Para: toward a goal',p:`<ul><li><b>Purpose</b> (in order to): Estudio <b>para</b> hablar con mi familia.</li><li><b>Destination:</b> Salimos <b>para</b> Bogotá.</li><li><b>Recipient:</b> Este regalo es <b>para</b> usted.</li><li><b>Deadline:</b> Lo necesito <b>para</b> el viernes.</li><li><b>Opinion:</b> <b>Para</b> mí, el ajiaco es el mejor.</li></ul>`,ex:[['Estudio español para hablar con mi familia.','I study Spanish to talk with my family.'],['Esto es para usted.','This is for you.']]},
+{h:'Por: the cause, the path, the exchange',p:`<ul><li><b>Reason / thanks:</b> Gracias <b>por</b> todo. <b>Por</b> eso.</li><li><b>Exchange / price:</b> Lo compré <b>por</b> cincuenta mil pesos.</li><li><b>Means:</b> Hablamos <b>por</b> teléfono / <b>por</b> WhatsApp.</li><li><b>Through / along:</b> Caminamos <b>por</b> el parque.</li><li><b>Part of the day:</b> <b>por</b> la mañana.</li><li><b>Duration:</b> Viví allí <b>por</b> dos años.</li></ul>`,ex:[['Gracias por todo.','Thanks for everything.'],['Hablamos por WhatsApp.','We talk on WhatsApp.']]},
+{h:'Set phrases',p:`<p><b>por favor</b> (please), <b>por fin</b> (finally), <b>por supuesto</b> (of course), <b>por ejemplo</b> (for example), <b>por si acaso</b> (just in case), <b>por lo menos</b> (at least), <b>para siempre</b> (forever).</p><p><b>¿Por qué?</b> asks why (the cause). <b>¿Para qué?</b> asks what for (the purpose).</p>`,ex:[['¡Por fin llegamos!','We finally made it!'],['¿Para qué es esto?','What is this for?']]},
+{h:'Other small words',p:`<p><b>en</b> (in, on, at), <b>a</b> (to), <b>de</b> (of, from), <b>con</b> (with), <b>sin</b> (without), <b>desde</b> (since, from), <b>hasta</b> (until), <b>entre</b> (between), <b>cerca de</b> (near), <b>lejos de</b> (far from), <b>al lado de</b> (next to), <b>encima de</b> (on top of), <b>debajo de</b> (under).</p><p>Two required contractions: <b>a + el = al</b>, <b>de + el = del</b>. Vamos <b>al</b> parque. Vengo <b>del</b> trabajo.</p>`,ex:[['Vamos al parque.','Let’s go to the park.'],['La finca queda cerca del pueblo.','The farm is near the town.']]}],
+V:[['para','for, in order to'],['por','for, through, because of'],['por favor','please'],['por fin','finally'],['por supuesto','of course'],['por ejemplo','for example'],['por si acaso','just in case'],['por eso','that’s why'],['sin','without'],['hasta','until'],['cerca de','near'],['lejos de','far from'],['al lado de','next to'],['al / del','to the / of the']],
+Q:[
+{k:'fill',q:'Este regalo es ___ usted.',a:['para'],why:'The recipient of something takes para.'},
+{k:'fill',q:'Gracias ___ la comida.',a:['por'],why:'Thanking someone for something always uses por.'},
+{k:'mc',q:'"I study Spanish to talk with my family": Estudio español ___ hablar con mi familia.',o:['por','para'],a:1,why:'Purpose (in order to) takes para.'},
+{k:'mc',q:'Hablamos ___ teléfono todos los domingos.',o:['por','para','en'],a:0,why:'The means of communication takes por: por teléfono, por WhatsApp.'},
+{k:'fill',q:'Necesito el informe ___ el viernes. (deadline)',a:['para'],why:'Deadlines take para: para el viernes = by Friday.'},
+{k:'mc',q:'"Por supuesto" means…',o:['Supposedly','Of course','For example'],a:1,why:'Por supuesto = of course, certainly.'},
+{k:'tr',q:'We’re going to the park.',a:['Vamos al parque.','Nosotros vamos al parque.'],why:'A + el must contract to al. "A el parque" is incorrect.'},
+{k:'ls',say:'Lo compré por cincuenta mil pesos.',o:['I bought it for 50,000 pesos.','I bought it for 15,000 pesos.','I bought it for my mother.'],a:0,why:'Por + price expresses an exchange. Cincuenta mil = 50,000.'},
+{k:'mc',q:'What’s the difference between ¿Por qué? and ¿Para qué?',o:['None','¿Por qué? = why (cause); ¿Para qué? = what for (purpose)','¿Para qué? is more formal'],a:1,why:'Por looks back at the cause; para looks forward to the goal.'},
+{k:'ord',a:['Estudio español para hablar con mi familia.'],en:'I study Spanish to talk with my family.',why:'Para + infinitive expresses purpose.'}]},
+
+{t:'Describing & comparing',s:'People, places, weather, and “better than”',L:[
+{h:'Describing people',p:`<ul><li><b>alto / bajito</b>: tall / short (Colombians say bajito; it sounds kinder than bajo)</li><li><b>delgado / flaco</b>: slim / skinny; <b>gordito</b>: chubby (affectionate)</li><li><b>joven / mayor</b>: young / older. Say <b>mayor</b> for elderly people; viejo can sound rude.</li><li><b>moreno</b>: dark-haired or dark-skinned; <b>mono</b>: blond; <b>crespo</b>: curly-haired</li></ul><p><b>Personality:</b> simpático (friendly), chistoso (funny), <b>juicioso</b> (responsible, well-behaved, a top Colombian compliment), tímido (shy), <b>buena gente</b> (a good person), and careful: <b>bravo</b> in Colombia means angry, not brave.</p>`,ex:[['Mi suegro es muy buena gente.','My father-in-law is a really good guy.'],['¿Por qué está brava?','Why is she angry?']]},
+{h:'Comparisons',p:`<ul><li><b>más … que</b>: more … than. Bogotá es más fría que Medellín.</li><li><b>menos … que</b>: less … than.</li><li><b>tan … como</b>: as … as. Es tan alta como yo.</li><li><b>tanto/a/os/as … como</b>: as much / many … as.</li><li>Irregular: <b>mejor</b> (better), <b>peor</b> (worse), <b>mayor</b> (older), <b>menor</b> (younger).</li><li>The most: <b>el / la más … de</b>: Es el más chistoso de la familia.</li><li>Super-: add <b>-ísimo</b>: riquísimo, buenísimo, carísimo.</li></ul>`,ex:[['Su ajiaco es el mejor de Bogotá.','Your ajiaco is the best in Bogotá.'],['¡Está riquísimo!','It’s super delicious!']]},
+{h:'Weather and places',p:`<p>Weather uses <b>hacer</b>: <b>hace calor</b> (it’s hot), <b>hace frío</b>, <b>hace sol</b>, <b>hace buen tiempo</b>. Also <b>llueve / está lloviendo</b> (it’s raining) and <b>está nublado</b> (it’s cloudy).</p><p>Colombia has no four seasons. The climate depends on altitude: <b>tierra caliente</b> (hot lowlands, like Cartagena) and <b>tierra fría</b> (cool highlands, like Bogotá). People talk about <b>verano</b> (dry season) and <b>invierno</b> (rainy season).</p>`,ex:[['En Cartagena hace mucho calor.','It’s very hot in Cartagena.'],['En Bogotá llueve casi todas las tardes.','It rains almost every afternoon in Bogotá.']]}],
+V:[['alto','tall'],['bajito','short'],['mayor','older / elderly'],['menor','younger'],['simpático','friendly'],['chistoso','funny'],['juicioso','responsible, well-behaved'],['bravo','angry (Colombia)'],['buena gente','a good person'],['más … que','more … than'],['tan … como','as … as'],['mejor','better / best'],['peor','worse'],['hace calor','it’s hot'],['hace frío','it’s cold']],
+Q:[
+{k:'mc',q:'"Mi suegro está bravo." In Colombia this means he is…',o:['brave','angry','tired'],a:1,why:'In Colombia, bravo means angry or upset. Valiente is the word for brave.'},
+{k:'fill',q:'Bogotá es ___ fría que Cartagena. (more)',a:['más'],why:'Más … que = more … than.'},
+{k:'mc',q:'"Better" is…',o:['más bueno','mejor','bien'],a:1,why:'Bueno has the irregular comparative mejor.'},
+{k:'fill',q:'Mi esposa es ___ alta como yo. (as … as)',a:['tan'],why:'Tan + adjective + como = as … as.'},
+{k:'tr',q:'The soup is super delicious!',a:['¡La sopa está riquísima!','¡La sopa está buenísima!','¡La sopa está deliciosa!','¡La sopa está muy rica!','¡Está riquísima!'],why:'Add -ísimo/-ísima for "super": rica → riquísima. Sopa is feminine, and taste uses estar.'},
+{k:'mc',q:'The polite way to say someone is old is…',o:['viejo','mayor','antiguo'],a:1,why:'Una persona mayor is respectful. Viejo can sound blunt; antiguo is for objects.'},
+{k:'ls',say:'Mi cuñado es el más chistoso de la familia.',o:['My brother-in-law is the funniest in the family.','My brother-in-law is the oldest in the family.','My brother-in-law is funnier than the family.'],a:0,why:'El más … de = the most … in. Chistoso = funny.'},
+{k:'mc',q:'"It’s hot" (weather) is…',o:['Está caliente.','Hace calor.','Es calor.'],a:1,why:'Weather uses hacer: hace calor. Caliente describes objects (the coffee is hot).'},
+{k:'mc',q:'"¡Qué niño tan juicioso!" means…',o:['What a juicy kid!','What a well-behaved, responsible kid!','What a noisy kid!'],a:1,why:'Juicioso is a classic Colombian compliment for someone responsible and well-behaved.'},
+{k:'ord',a:['Mi hermano es mayor que yo.'],en:'My brother is older than me.',why:'Mayor que = older than. Note yo (not mí) after que.'}]},
+
+{t:'Future, “would” & “have done”',s:'Simple future, conditional, and present perfect',L:[
+{h:'The simple future',p:`<p>Add these endings to the whole infinitive: <b>-é, -ás, -á, -emos, -án</b>. hablar → <b>hablaré</b>, comer → <b>comeré</b>, vivir → <b>viviremos</b>.</p><p>Irregular stems (same endings): tener → <b>tendr-</b>, poder → <b>podr-</b>, salir → <b>saldr-</b>, venir → <b>vendr-</b>, hacer → <b>har-</b>, decir → <b>dir-</b>, querer → <b>querr-</b>, saber → <b>sabr-</b>, poner → <b>pondr-</b>.</p><p>In conversation, <b>ir a</b> is more common for plans. The simple future often sounds more certain, or is used to wonder: <b>¿Dónde estará Carlos?</b> (I wonder where Carlos is.)</p>`,ex:[['Te llamaré mañana.','I’ll call you tomorrow.'],['El próximo año tendremos más tiempo.','Next year we’ll have more time.']]},
+{h:'The conditional: "would"',p:`<p>Same stems as the future, with endings <b>-ía, -ías, -ía, -íamos, -ían</b>: <b>hablaría</b>, <b>tendría</b>, <b>podría</b>.</p><p>This is your politeness power tool:</p><ul><li><b>Me gustaría…</b>: I would like…</li><li><b>¿Podría…?</b>: Could you…?</li><li><b>Sería bueno…</b>: It would be good…</li><li><b>Yo que usted…</b>: If I were you…</li></ul>`,ex:[['Me gustaría conocer a su familia.','I would like to meet your family.'],['¿Podría hablar más despacio?','Could you speak more slowly?']]},
+{h:'Have done: the present perfect',p:`<p><b>haber</b> (he, has, ha, hemos, han) + past participle (<b>-ado</b> for -ar, <b>-ido</b> for -er/-ir): <b>he comido</b> (I have eaten).</p><p>Irregular participles: <b>hecho</b> (done), <b>dicho</b> (said), <b>visto</b> (seen), <b>escrito</b> (written), <b>puesto</b> (put), <b>vuelto</b> (returned), <b>abierto</b> (opened), <b>roto</b> (broken).</p><p>Colombians often use the preterite where English uses "have": <b>¿Ya comió?</b> is more common than <i>¿Ya ha comido?</i> The perfect shines for life experience: <b>Nunca he ido a Cartagena. ¿Alguna vez ha probado el lulo?</b></p>`,ex:[['¿Alguna vez ha probado el ajiaco?','Have you ever tried ajiaco?'],['Nunca he visto algo tan bonito.','I’ve never seen anything so beautiful.']]}],
+V:[['hablaré','I will speak'],['tendré','I will have'],['podré','I will be able'],['haré','I will do'],['me gustaría','I would like'],['¿podría…?','could you…?'],['sería','it would be'],['he','I have (done)'],['ha','you/he/she has'],['hecho','done / made'],['dicho','said'],['visto','seen'],['nunca he…','I have never…'],['¿alguna vez…?','have you ever…?']],
+Q:[
+{k:'fill',q:'Mañana ___ a mi suegra. (llamar, yo, simple future)',a:['llamaré'],why:'Future = infinitive + é: llamaré.'},
+{k:'mc',q:'"I would like a coffee" is…',o:['Me gusta un café.','Me gustaría un café.','Me gustará un café.'],a:1,why:'Me gustaría (conditional) = I would like. It’s much softer than quiero.'},
+{k:'fill',q:'¿___ ayudarme? (poder, usted, conditional)',a:['podría'],why:'Poder has the stem podr- in the conditional: podría.'},
+{k:'mc',q:'The yo future of tener is…',o:['teneré','tendré','tenré','tuve'],a:1,why:'Tener has the irregular future stem tendr-: tendré.'},
+{k:'tr',q:'I have never been to Cartagena.',a:['Nunca he ido a Cartagena.','Nunca he estado en Cartagena.','No he ido nunca a Cartagena.','No he estado nunca en Cartagena.','Yo nunca he ido a Cartagena.'],why:'Nunca he + participle talks about life experience. Ido (from ir) or estado (from estar) both work.'},
+{k:'mc',q:'"¿Dónde estará Carlos?" means…',o:['Where will Carlos be next year?','I wonder where Carlos is.','Where was Carlos?'],a:1,why:'The future can express a guess or wonder about the present.'},
+{k:'ls',say:'¿Alguna vez ha probado el ajiaco?',o:['Have you ever tried ajiaco?','Would you like ajiaco?','Did you cook ajiaco?'],a:0,why:'¿Alguna vez ha…? = have you ever…? Probar = to try (food).'},
+{k:'fill',q:'Yo ya ___ hecho la tarea. (haber)',a:['he'],why:'Yo form of haber is he: he hecho = I have done.'},
+{k:'mc',q:'The past participle of decir is…',o:['decido','dicho','dijo'],a:1,why:'Decir has the irregular participle dicho.'},
+{k:'ord',a:['Me gustaría conocer a su familia.'],en:'I would like to meet your family.',why:'Me gustaría + infinitive. Conocer + personal a before people.'}]},
+
+{t:'Wishes & the subjunctive',s:'Que le vaya bien, ojalá, espero que…',L:[
+{h:'What the subjunctive is',p:`<p>The subjunctive is a verb mood for wishes, hopes, requests and doubts, usually after <b>que</b>. Good news: you already know its forms. They’re the usted command forms, with normal person endings:</p><table><tr><th></th><th>hablar</th><th>comer</th></tr><tr><td>yo</td><td>hable</td><td>coma</td></tr><tr><td>tú</td><td>hables</td><td>comas</td></tr><tr><td>usted / él / ella</td><td>hable</td><td>coma</td></tr><tr><td>nosotros</td><td>hablemos</td><td>comamos</td></tr><tr><td>ustedes / ellos</td><td>hablen</td><td>coman</td></tr></table><p>Irregulars: <b>vaya</b> (ir), <b>sea</b> (ser), <b>esté</b> (estar), <b>tenga</b>, <b>haga</b>, <b>pueda</b>, <b>dé</b>, <b>sepa</b>.</p>`,ex:[['Espero que le guste el regalo.','I hope you like the gift.']]},
+{h:'Colombian well-wishes you’ll hear every day',p:`<p>Colombians end almost every conversation with a wish in the subjunctive. Learn to recognize and return these:</p><ul><li><b>Que le vaya bien.</b>: Hope it goes well / have a good one.</li><li><b>Que esté bien. / Que descanse.</b>: Be well. / Get some rest.</li><li><b>Que se mejore.</b>: Get well soon.</li><li><b>Que lo disfrute.</b>: Enjoy it.</li><li><b>Que Dios le bendiga.</b> Older relatives also say <b>Dios me lo bendiga</b>: God bless you.</li><li><b>Ojalá</b> + subjunctive: hopefully. <b>Ojalá podamos ir.</b></li></ul><p>A great all-purpose reply: <b>Igualmente</b> (likewise) or <b>Gracias, igualmente</b>.</p>`,ex:[['Que le vaya muy bien.','Hope everything goes well for you.'],['Ojalá podamos ir en junio.','Hopefully we can go in June.'],['Gracias, igualmente.','Thanks, you too.']]},
+{h:'When to use it',p:`<p>Use the subjunctive when one person wants, feels or doubts something about <i>another</i> person’s action:</p><ul><li><b>Wishes:</b> Quiero que <b>venga</b>. Espero que <b>esté</b> bien.</li><li><b>Emotions:</b> Me alegra que <b>estén</b> aquí.</li><li><b>Advice and requests:</b> Le recomiendo que <b>pruebe</b> el ajiaco.</li><li><b>Doubt:</b> No creo que <b>llueva</b>.</li><li><b>Impersonal judgments:</b> Es importante que <b>practiques</b>.</li></ul><p>Same person? Use the infinitive instead: <b>Quiero ir</b> (I want to go) vs <b>Quiero que vayas</b> (I want you to go).</p>`,ex:[['Me alegra que estén aquí.','I’m glad you’re all here.'],['Quiero que conozcas a mis papás.','I want you to meet my parents.']]},
+{h:'"When" in the future',p:`<p>After <b>cuando</b>, a future event takes the subjunctive: <b>Cuando llegue, le llamo.</b> (When I arrive, I’ll call you.) <b>Cuando tengamos plata, vamos a viajar.</b></p>`,ex:[['Cuando llegue a Bogotá, le llamo.','When I get to Bogotá, I’ll call you.']]}],
+V:[['que le vaya bien','have a good one'],['que descanse','get some rest'],['que se mejore','get well soon'],['que lo disfrute','enjoy it'],['ojalá','hopefully'],['igualmente','likewise'],['espero que…','I hope that…'],['quiero que…','I want (someone) to…'],['me alegra que…','I’m glad that…'],['no creo que…','I don’t think that…'],['es importante que…','it’s important that…'],['cuando llegue','when I/you arrive'],['vaya','go (subjunctive)'],['esté','be (subjunctive)']],
+Q:[
+{k:'mc',q:'As you leave, your father-in-law says "¡Que le vaya bien!" He means…',o:['Go away!','Have a good one / hope it goes well','Did it go well?'],a:1,why:'Que le vaya bien is a wish in the subjunctive. Reply with gracias, igualmente.'},
+{k:'fill',q:'Ojalá ___ ir a Colombia en junio. (poder, nosotros)',a:['podamos'],why:'Ojalá always takes the subjunctive: podamos.'},
+{k:'mc',q:'"I want you to come" (usted) is…',o:['Quiero venir.','Quiero que venga.','Quiero que viene.'],a:1,why:'Two different people (I want → you come) requires que + subjunctive: venga.'},
+{k:'fill',q:'Espero que usted ___ bien. (estar)',a:['esté'],why:'Hopes take the subjunctive. Estar → esté (with accent).'},
+{k:'mc',q:'"I want to go" is…',o:['Quiero ir.','Quiero que vaya.','Quiero que voy.'],a:0,why:'Same person wants and goes, so use the infinitive. No que, no subjunctive.'},
+{k:'tr',q:'Get well soon. (formal)',a:['Que se mejore.','Que se mejore pronto.','Mejórese pronto.'],why:'Que se mejore is the standard Colombian get-well wish (mejorarse, subjunctive).'},
+{k:'ls',say:'Cuando llegue a Bogotá, le llamo.',o:['When I get to Bogotá, I’ll call you.','When I got to Bogotá, I called you.','If I go to Bogotá, call me.'],a:0,why:'Cuando + subjunctive (llegue) refers to a future moment.'},
+{k:'mc',q:'No creo que ___ hoy. (llover)',o:['llueve','llueva','lloverá'],a:1,why:'Doubt (no creo que) triggers the subjunctive: llueva.'},
+{k:'fill',q:'Es importante que tú ___ español todos los días. (practicar)',a:['practiques'],why:'Es importante que + subjunctive. Practicar → practique; the c changes to qu to keep the hard sound.'},
+{k:'ord',a:['Espero que le guste el regalo.'],en:'I hope you like the gift.',why:'Espero que + subjunctive: guste (from gustar).'}]},
+
+{t:'Around town',s:'Shopping, money, directions and getting around',L:[
+{h:'Shopping and money',p:`<ul><li><b>¿Cuánto vale? / ¿Cuánto cuesta?</b>: How much is it?</li><li><b>¿Me hace una rebajita?</b>: Can you give me a little discount? (fine at markets, not in malls)</li><li><b>barato / caro</b>: cheap / expensive</li><li><b>en efectivo / con tarjeta</b>: in cash / by card. <b>¿Recibe tarjeta?</b></li><li><b>las vueltas</b>: your change (Colombian). Also <b>el cambio</b>.</li><li><b>la tienda</b>: corner store; <b>el centro comercial</b>: mall; <b>la droguería</b>: pharmacy (Colombian)</li><li>Prices are big numbers: <b>cinco mil</b> (5.000), <b>veinte mil</b> (20.000). Slang: <b>una luca</b> = 1.000 pesos.</li></ul>`,ex:[['¿Cuánto vale esto?','How much is this?'],['¿Me hace una rebajita?','Can you give me a little discount?'],['Quédese con las vueltas.','Keep the change.']]},
+{h:'Directions and addresses',p:`<ul><li><b>¿Dónde queda…?</b>: Where is… (located)? Very Colombian.</li><li><b>derecho</b> (straight ahead), <b>a la derecha</b> (to the right), <b>a la izquierda</b> (to the left)</li><li><b>la cuadra</b> (block), <b>la esquina</b> (corner), <b>al frente de</b> (across from)</li><li><b>Siga derecho dos cuadras y gire a la izquierda.</b></li></ul><p><b>Colombian addresses</b> are a grid. <b>Calles</b> run one way and <b>carreras</b> cross them. <b>Calle 10 # 5-20</b> means on Calle 10, near Carrera 5, about 20 meters from the corner.</p>`,ex:[['¿Dónde queda la droguería?','Where’s the pharmacy?'],['Queda a dos cuadras, a la derecha.','It’s two blocks away, on the right.']]},
+{h:'Getting around',p:`<ul><li><b>el taxi</b>, <b>el bus / la buseta</b>, <b>el metro</b> (Medellín), ride apps</li><li><b>¿Me lleva a…?</b>: Can you take me to…?</li><li><b>Pare aquí, por favor. / En la esquina, por favor.</b>: Stop here / at the corner, please.</li><li><b>¿Cuánto se demora?</b>: How long does it take? (Colombians use demorarse)</li></ul><p>A famous Colombian saying: <b>"No dar papaya"</b>: don’t make yourself an easy target. Keep your phone out of sight on the street.</p>`,ex:[['¿Me lleva al centro, por favor?','Can you take me downtown, please?'],['Pare en la esquina, por favor.','Stop at the corner, please.']]}],
+V:[['¿cuánto vale?','how much is it?'],['barato / caro','cheap / expensive'],['en efectivo','in cash'],['la tarjeta','card'],['las vueltas','change (money)'],['la droguería','pharmacy'],['la tienda','shop, corner store'],['¿dónde queda…?','where is…?'],['derecho','straight ahead'],['a la derecha','to the right'],['a la izquierda','to the left'],['la cuadra','block'],['la esquina','corner'],['pare aquí','stop here'],['no dar papaya','don’t be an easy target']],
+Q:[
+{k:'mc',q:'"¿Cuánto vale?" means…',o:['How much is it?','How many are there?','Is it worth it?'],a:0,why:'¿Cuánto vale? and ¿cuánto cuesta? both ask the price.'},
+{k:'mc',q:'The cashier hands you "las vueltas". What are they?',o:['Your receipt','Your change','Your bag'],a:1,why:'In Colombia, las vueltas is your change.'},
+{k:'fill',q:'¿Dónde ___ el baño? (Colombian "is located")',a:['queda'],why:'Colombians use quedar for where places are: ¿Dónde queda…?'},
+{k:'tr',q:'Stop here, please.',a:['Pare aquí, por favor.','Pare acá, por favor.','Por favor, pare aquí.','Pare aquí.'],why:'Pare is the usted command of parar.'},
+{k:'ls',say:'Siga derecho dos cuadras y gire a la izquierda.',o:['Go straight two blocks and turn left.','Turn right after two blocks.','It’s two blocks behind you on the left.'],a:0,why:'Siga derecho = go straight. Cuadras = blocks. Gire a la izquierda = turn left.'},
+{k:'mc',q:'In Colombia, a droguería is…',o:['A drug dealer','A pharmacy','A grocery store'],a:1,why:'Droguería is the everyday Colombian word for pharmacy.'},
+{k:'mc',q:'"No dar papaya" means…',o:['Don’t share your fruit','Don’t make yourself an easy target','Don’t pay too much'],a:1,why:'It’s a famous Colombian saying about not leaving yourself open to theft or being taken advantage of.'},
+{k:'fill',q:'¿Me hace una ___? (a little discount)',a:['rebajita'],why:'Rebaja = discount. The -ita makes it a polite, friendly ask.'},
+{k:'mc',q:'"Calle 10 # 5-20" means…',o:['On Calle 10, near Carrera 5','Apartment 10, floor 5','Calle 5, house 20'],a:0,why:'Colombian addresses name the street, then the nearest cross street (carrera), then the distance from the corner.'},
+{k:'tr',q:'Do you accept cards? (to one cashier)',a:['¿Recibe tarjeta?','¿Acepta tarjeta?','¿Recibe tarjetas?','¿Acepta tarjetas?','¿Reciben tarjeta?'],why:'Recibir or aceptar both work. Colombians most often say ¿recibe tarjeta?'}]},
+
+{t:'Phone calls & messages',s:'¿Aló?, WhatsApp, voice notes and video calls',L:[
+{h:'On the phone',p:`<ul><li><b>¿Aló?</b>: Hello? (how Colombians answer the phone)</li><li><b>¿Con quién hablo?</b>: Who am I speaking with?</li><li><b>¿Está Carolina?</b>: Is Carolina there?</li><li><b>Habla David. / Con David.</b>: This is David.</li><li><b>Ya se la paso.</b>: I’ll put her on.</li><li><b>Se está cortando. / Se cayó la llamada.</b>: You’re breaking up. / The call dropped.</li><li><b>Le marco más tarde.</b>: I’ll call you later (marcar = to call, Colombian).</li></ul>`,ex:[['¿Aló? ¿Con quién hablo?','Hello? Who’s this?'],['¿Está Carolina? Sí, ya se la paso.','Is Carolina there? Yes, I’ll put her on.'],['Se cayó la llamada, le marco otra vez.','The call dropped, I’ll call you again.']]},
+{h:'WhatsApp and texting',p:`<p>Colombian families live on WhatsApp, especially <b>audios</b> (voice notes). Sending your in-laws a short Spanish voice note is great practice.</p><p>Common shortcuts: <b>q / k</b> (que), <b>xq</b> (porque), <b>tb</b> (también), <b>bn</b> (bien), <b>dnd</b> (dónde), <b>ntp</b> (no te preocupes), <b>tqm</b> (te quiero mucho), <b>bss</b> (besos), <b>jajaja</b> (haha).</p>`,ex:[['Mándame un audio.','Send me a voice note.'],['Ya voy, ntp.','On my way, don’t worry.']]},
+{h:'Video calls with family',p:`<ul><li><b>¿Me ven? ¿Me oyen?</b>: Can you see me? Can you hear me?</li><li><b>Se congeló.</b>: It froze.</li><li><b>Los extrañamos mucho.</b>: We miss you all a lot.</li><li><b>Dele saludos a su mamá de mi parte.</b>: Say hi to your mom for me.</li><li><b>Saludos a todos. / Un abrazo grande.</b>: Greetings to everyone. / A big hug.</li></ul>`,ex:[['¿Me oyen bien?','Can you all hear me OK?'],['Los extrañamos mucho. ¡Un abrazo grande!','We miss you all. A big hug!']]}],
+V:[['¿aló?','hello? (phone)'],['¿con quién hablo?','who am I speaking with?'],['marcar','to call (Colombian)'],['llamar','to call'],['se cayó la llamada','the call dropped'],['ya se lo/la paso','I’ll put him/her on'],['un audio','a voice note'],['mandar','to send'],['el mensaje','the message'],['extrañar','to miss (someone)'],['saludos','greetings, regards'],['un abrazo','a hug'],['de mi parte','from me'],['tqm','love you lots']],
+Q:[
+{k:'mc',q:'Colombians usually answer the phone with…',o:['¿Bueno?','¿Aló?','¿Diga?'],a:1,why:'¿Aló? is the standard in Colombia. ¿Bueno? is Mexican and ¿Diga? is from Spain.'},
+{k:'fill',q:'Le ___ más tarde. (I’ll call you, Colombian verb)',a:['marco'],why:'Marcar (to dial) is the everyday Colombian verb for calling someone.'},
+{k:'mc',q:'"Se cayó la llamada" means…',o:['The phone fell','The call dropped','The call is too long'],a:1,why:'Caerse = to fall. A call that "falls" has dropped.'},
+{k:'ls',say:'¿Está Carolina? Sí, ya se la paso.',o:['Is Carolina there? Yes, I’ll put her on.','Is Carolina OK? Yes, she’s fine.','Where is Carolina? She already left.'],a:0,why:'Pasar el teléfono = hand over the phone. Se la paso = I pass her (to you).'},
+{k:'mc',q:'Your sister-in-law texts "tqm". She means…',o:['te quiero mucho','tranquilo, que más','todo que mal'],a:0,why:'tqm = te quiero mucho (love you lots). Very common between family.'},
+{k:'tr',q:'Send me a voice note. (tú)',a:['Mándame un audio.','Envíame un audio.','Mándame un audio por WhatsApp.','Mándame una nota de voz.'],why:'Mandar = to send, me attached to the tú command. In Colombia a voice note is un audio.'},
+{k:'mc',q:'"Dele saludos a su mamá de mi parte" means…',o:['Give your mom a gift from me','Say hi to your mom for me','Your mom says hi'],a:1,why:'Dar saludos = to give greetings. De mi parte = from me.'},
+{k:'tr',q:'We miss you all a lot.',a:['Los extrañamos mucho.','Nosotros los extrañamos mucho.','Los extrañamos.'],why:'Extrañar = to miss. Los = you all, as the object.'},
+{k:'mc',q:'"xq" in a text stands for…',o:['por qué / porque','equis','que'],a:0,why:'x stands for por (as in multiplication), so xq = porque / por qué.'},
+{k:'ord',a:['Un abrazo grande para todos.'],en:'A big hug for everyone.',why:'A very common way to end a family call or message.'}]},
+
+{t:'Health, home & helping out',s:'The doctor, chores, and life with kids',L:[
+{h:'Feeling sick',p:`<ul><li><b>Me siento mal.</b>: I feel bad / unwell.</li><li><b>Tengo gripa.</b>: I have a cold / the flu (Colombian; elsewhere gripe).</li><li><b>tos</b> (cough), <b>fiebre</b> (fever), <b>dolor de cabeza / estómago / garganta</b></li><li><b>Estoy mareado.</b>: I’m dizzy.</li><li><b>pedir una cita</b> (make an appointment), <b>la receta</b> (prescription), <b>la pastilla</b> (pill)</li><li><b>¿Es alérgico a algo?</b>: Are you allergic to anything?</li></ul><p><b>Emergencies in Colombia:</b> dial <b>123</b>. Useful: <b>¡Ayuda!</b> (help!), <b>¡Llame una ambulancia!</b></p>`,ex:[['Tengo fiebre y me duele la garganta.','I have a fever and a sore throat.'],['¿Me puede dar algo para la gripa?','Can you give me something for a cold?']]},
+{h:'Around the house',p:`<p>Rooms: <b>la cocina</b> (kitchen), <b>la sala</b> (living room), <b>el cuarto / la pieza</b> (bedroom), <b>el baño</b>, <b>el patio</b>.</p><p>Chores: <b>lavar la loza</b> (wash the dishes; Colombians say loza), <b>barrer</b> (sweep), <b>trapear</b> (mop), <b>tender la cama</b> (make the bed), <b>sacar la basura</b> (take out the trash), <b>poner la mesa</b> (set the table).</p><p>Offering to help wins hearts: <b>¿Le ayudo con la loza?</b> <b>Yo lavo la loza, tranquila.</b></p>`,ex:[['¿Le ayudo con la loza?','Can I help you with the dishes?'],['Yo saco la basura.','I’ll take out the trash.']]},
+{h:'With kids',p:`<ul><li><b>el bebé</b>, <b>el niño / la niña</b>, <b>el jardín</b> (preschool in Colombia)</li><li><b>el tetero</b>: baby bottle (Colombian); <b>el pañal</b>: diaper</li><li><b>¡Ven acá, mi amor!</b>: Come here, sweetie!</li><li><b>¡Cuidado!</b>: Careful! <b>¡No toques eso!</b>: Don’t touch that!</li><li><b>Es hora de dormir / de bañarse.</b>: It’s time to sleep / for a bath.</li><li><b>¡Muy bien! ¡Qué juicioso!</b>: Very good! How well-behaved!</li></ul>`,ex:[['Es hora de dormir, mi amor.','It’s bedtime, sweetheart.'],['¡Cuidado, no toques eso!','Careful, don’t touch that!']]}],
+V:[['me siento mal','I feel unwell'],['la gripa','cold / flu (Colombia)'],['la fiebre','fever'],['la tos','cough'],['mareado','dizzy'],['la cita','appointment'],['la pastilla','pill'],['la cocina','kitchen'],['lavar la loza','to wash the dishes'],['barrer','to sweep'],['trapear','to mop'],['sacar la basura','to take out the trash'],['el tetero','baby bottle'],['el pañal','diaper'],['¡cuidado!','careful!']],
+Q:[
+{k:'mc',q:'"Tengo gripa" means…',o:['I have a grip','I have a cold / the flu','I’m hungry'],a:1,why:'Gripa is the Colombian word for a cold or flu.'},
+{k:'fill',q:'Me ___ mal. (sentirse)',a:['siento'],why:'Sentirse is e→ie and reflexive: me siento.'},
+{k:'mc',q:'The national emergency number in Colombia is…',o:['911','123','112'],a:1,why:'In Colombia, dial 123 for emergencies.'},
+{k:'tr',q:'Can I help you with the dishes? (formal)',a:['¿Le ayudo con la loza?','¿Le ayudo a lavar la loza?','¿Le ayudo con los platos?','¿Puedo ayudarle con la loza?','¿Le puedo ayudar con la loza?','¿La ayudo con la loza?'],why:'¿Le ayudo…? (shall I help you?) is the natural offer. Colombians call the dishes la loza.'},
+{k:'mc',q:'A "tetero" is…',o:['A teapot','A baby bottle','A pacifier'],a:1,why:'Tetero is the Colombian word for a baby bottle.'},
+{k:'ls',say:'Tenga cuidado, el piso está mojado.',o:['Be careful, the floor is wet.','Watch out, the food is hot.','Careful, the floor is dirty.'],a:0,why:'Tenga cuidado = be careful (usted). Mojado = wet.'},
+{k:'mc',q:'"Trapear" means…',o:['to trap','to mop','to sweep'],a:1,why:'Trapear = to mop. Barrer = to sweep.'},
+{k:'fill',q:'Es hora de ___. (to sleep)',a:['dormir'],why:'Es hora de + infinitive = it’s time to.'},
+{k:'mc',q:'You tell a child "¡Qué juicioso!" You’re saying…',o:['How well-behaved!','How juicy!','How sneaky!'],a:0,why:'Juicioso is high praise for a child in Colombia: well-behaved, responsible.'},
+{k:'ord',a:['Tengo fiebre y me duele la garganta.','Me duele la garganta y tengo fiebre.'],en:'I have a fever and my throat hurts.',why:'Tener fiebre, and doler works like gustar: me duele la garganta.'}]},
+
+{t:'Opinions & heart-to-hearts',s:'Agreeing, disagreeing, storytelling and a toast',L:[
+{h:'Giving your opinion',p:`<ul><li><b>Creo que… / Pienso que… / Me parece que…</b>: I think…</li><li><b>Para mí… / En mi opinión…</b>: For me / In my opinion…</li><li><b>Estoy de acuerdo. / No estoy de acuerdo.</b>: I agree / I disagree.</li><li><b>Tiene razón.</b>: You’re right. <b>Depende.</b>: It depends. <b>Puede ser.</b>: Maybe.</li><li><b>¡Claro que sí!</b>: Of course! <b>¡Ni de riesgos!</b>: No way! (Colombian)</li></ul><p>Remember: <b>no creo que</b> takes the subjunctive (chapter 20).</p>`,ex:[['Me parece que es una buena idea.','I think it’s a good idea.'],['No estoy de acuerdo, pero lo respeto.','I don’t agree, but I respect it.']]},
+{h:'Keeping it going',p:`<p>Good listeners ask follow-ups: <b>¿Y cómo fue?</b> (and how did it go?), <b>¿Y luego qué pasó?</b> (and then what happened?), <b>¡No me diga!</b> (no way!), <b>¡Qué bueno!</b>, <b>Cuénteme más.</b> (tell me more).</p><p>Don’t know a word? Describe it. <b>Es una cosa para…</b> (it’s a thing for…), <b>Es como…</b> (it’s like…), <b>¿Cómo se llama eso que…?</b> (what do you call that thing that…?). This skill matters more than any vocabulary list.</p>`,ex:[['¿Y luego qué pasó? ¡Cuénteme más!','And then what happened? Tell me more!'],['Es una cosa para servir la sopa.','It’s a thing for serving soup.']]},
+{h:'Saying what matters',p:`<ul><li><b>Le agradezco mucho.</b>: I’m very grateful to you.</li><li><b>Me siento parte de la familia.</b>: I feel part of the family.</li><li><b>Su hija es lo mejor que me ha pasado.</b>: Your daughter is the best thing that’s happened to me.</li><li><b>Me hace mucha falta.</b>: I really miss it / her / him.</li><li><b>Estoy orgulloso de…</b>: I’m proud of…</li><li><b>Fue un placer.</b>: It was a pleasure.</li></ul>`,ex:[['Me siento parte de la familia.','I feel like part of the family.'],['Le agradezco mucho todo lo que hace por nosotros.','I’m so grateful for everything you do for us.']]},
+{h:'Your toast (brindis)',p:`<p>At big family moments someone always makes a toast. Here’s one to practice, then make it your own:</p>`,ex:[['Quiero hacer un brindis.','I’d like to make a toast.'],['Gracias a todos por recibirme con tanto cariño.','Thank you all for welcoming me with so much love.'],['Me siento muy feliz de ser parte de esta familia.','I’m so happy to be part of this family.'],['¡Salud!','Cheers!']]}],
+V:[['creo que','I think that'],['me parece que','it seems to me'],['estoy de acuerdo','I agree'],['tiene razón','you’re right'],['depende','it depends'],['puede ser','maybe'],['¡ni de riesgos!','no way!'],['cuénteme','tell me'],['¡no me diga!','no way! you don’t say!'],['le agradezco','I’m grateful to you'],['me hace falta','I miss it/him/her'],['orgulloso','proud'],['el brindis','the toast'],['¡salud!','cheers!'],['el cariño','affection, love']],
+Q:[
+{k:'mc',q:'"I think that…" is…',o:['Creo que…','Pienso de…','Me creo…'],a:0,why:'Creo que and pienso que both mean I think that…'},
+{k:'fill',q:'Estoy de ___ con usted. (I agree with you)',a:['acuerdo'],why:'Estar de acuerdo = to agree.'},
+{k:'mc',q:'Someone dares you to eat a second bandeja paisa. You say "¡Ni de riesgos!" You mean…',o:['Of course!','No way!','Maybe later'],a:1,why:'¡Ni de riesgos! is a very Colombian "no way, not a chance".'},
+{k:'tr',q:'You’re right. (formal)',a:['Tiene razón.','Usted tiene razón.'],why:'Being right is tener razón, not ser or estar.'},
+{k:'ls',say:'Cuénteme más. ¿Y luego qué pasó?',o:['Tell me more. And then what happened?','Count to more. What happens next?','Tell me later. What happened?'],a:0,why:'Cuénteme = tell me (usted command of contar). ¿Y luego qué pasó? = and then what happened?'},
+{k:'mc',q:'"Me hace mucha falta" means…',o:['It makes a lot of mistakes','I really miss it / him / her','I need to do a lot'],a:1,why:'Hacer falta = to be missed or needed. Me hace falta mi familia = I miss my family.'},
+{k:'tr',q:'Your daughter is the best thing that has happened to me.',a:['Su hija es lo mejor que me ha pasado.','Su hija es lo mejor que me ha pasado en la vida.'],why:'Lo mejor = the best thing. Me ha pasado = has happened to me (present perfect).'},
+{k:'mc',q:'You forgot the word for "ladle". The best strategy is…',o:['Stop talking','Say it in English loudly','Describe it: "Es una cosa para servir la sopa."'],a:2,why:'Describing a word you don’t know keeps the conversation moving, and someone will usually give you the word.'},
+{k:'fill',q:'Everyone raises a glass: "¡___!"',a:['salud'],why:'¡Salud! (health) is the toast. It’s also what people say when you sneeze.'},
+{k:'ord',a:['Gracias por recibirme con tanto cariño.'],en:'Thank you for welcoming me with so much love.',why:'Recibirme = to receive / welcome me. Con tanto cariño = with so much affection.'}]}
+];
+
+const MONTHS=[{t:'Month 1',s:'Foundations',ch:[0,1,2,3]},{t:'Month 2',s:'Everyday verbs and food',ch:[4,5,6,7]},{t:'Month 3',s:'Feelings, past and future',ch:[8,9,10,11],cp:'cp1'},{t:'Month 4',s:'Sounding natural',ch:[12,13,14,15]},{t:'Month 5',s:'Precision and politeness',ch:[16,17,18,19]},{t:'Month 6',s:'Real life in Spanish',ch:[20,21,22,23],cp:'cp2'}];
+const CP={cp1:{t:'Month 3 checkpoint',d:'20 mixed questions from chapters 1–12',to:12,n:20},cp2:{t:'Final exam',d:'30 mixed questions from all 24 chapters',to:24,n:30}};
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('hablemos1'))||{}}catch(e){}
+S.best=S.best||{};S.read=S.read||{};S.cards=S.cards||{};
+const save=()=>{try{localStorage.setItem('hablemos1',JSON.stringify(S))}catch(e){}};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+const GAP=[0,1,2,4,8,16,30];
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+
+let voice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==='es-CO')||v.find(x=>/es[-_](US|MX|419)/.test(x.lang))||v.find(x=>/^es/.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){
+  if(!('speechSynthesis' in window)){toast('Audio isn’t available in this browser.');return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'es-CO';if(voice)u.voice=voice;u.rate=S.slow?0.65:0.9;speechSynthesis.speak(u)}catch(e){toast('Audio couldn’t play here.')}
+}
+const ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const spk=t=>`<button class="spk" type="button" data-say="${esc(t)}" aria-label="Play audio">${ICON}</button>`;
+
+const slowB=$('#slow');
+const setSlow=()=>slowB.textContent='Audio: '+(S.slow?'slow':'normal');setSlow();
+slowB.onclick=()=>{S.slow=!S.slow;save();setSlow()};
+
+function addCards(list){let n=0;for(const [es,en] of list){if(!S.cards[es]){S.cards[es]={en,b:0,d:today()};n++}}save();return n}
+const dueCards=()=>Object.keys(S.cards).filter(k=>S.cards[k].d<=today());
+function updDue(){const n=dueCards().length;$('#due').textContent=n?'('+n+')':''}
+
+function status(i){const b=S.best[i];if(b>=80)return['ok','Passed '+b+'%'];if(b!=null)return['mid','Best '+b+'%'];if(S.read[i])return['mid','Studying'];return['','Not started']}
+function nextCh(){for(let i=0;i<CH.length;i++)if(!(S.best[i]>=80))return i;return CH.length-1}
+
+function home(){
+  const passed=CH.filter((c,i)=>S.best[i]>=80).length,n=nextCh(),words=Object.keys(S.cards).length;
+  app.innerHTML=`<section class="hero"><div class="wrap">
+  <h1>Talk with your Colombian family</h1>
+  <p>A six-month course: 24 chapters of real, Colombian-flavoured Spanish. Each lesson is explained in English, every example has audio, and each chapter ends with a practical test that tells you exactly why an answer was wrong.</p>
+  <div class="stats"><div><b>${passed}/${CH.length}</b><span>chapters passed</span></div><div><b>${words}</b><span>words in your deck</span></div><div><b>${dueCards().length}</b><span>cards due today</span></div></div>
+  <button class="btn" type="button" data-go="ch" data-i="${n}">${S.read[n]?'Continue':'Start'}: Chapter ${n+1}</button>
+  <div class="path">${CH.map((c,i)=>{const b=S.best[i];return `<button class="node ${b>=80?'done':(S.read[i]?'part':'')}" type="button" data-go="ch" data-i="${i}"><b>${i+1}</b>${esc(c.t)}</button>`}).join('')}</div>
+  </div></section>
+  <section class="sec"><div class="wrap"><h2>Your 6-month plan</h2>
+  <p class="note">What six months gets you: about an hour a day (roughly 180 hours) is enough to hold real conversations with your wife’s family, tell stories, follow most of what’s said when people slow down a little, and handle calls, visits and errands in Colombia. Full fluency, following fast group chatter and slang with ease, usually takes another year of regular use. Daily speaking with family is what closes that gap.</p>
+  <h3>Every day (about 1 hour)</h3>
+  <div class="daily"><div><b>20 min</b>Lesson: one section a day. Play every example and repeat it out loud. Take the test at the end of the week.</div><div><b>15 min</b>Review deck: clear every card that is due.</div><div><b>20 min</b>Real talk: one Spanish-only meal, using this week’s phrases. Ask your wife to correct you.</div><div><b>5–10 min</b>Listen: a Colombian song, show or a voice note from family.</div></div>
+  <h3 style="margin-top:22px">Week by week</h3>
+  ${planHTML()}
+  <p class="mut" style="margin-top:14px">Pass mark for each test is 80%. Week 13 is the Month 3 checkpoint and week 26 the final exam; use them to find weak spots, then retake those chapter tests. Missed questions are added to your review deck automatically. Progress is saved in this browser on this device.</p>
+  </div></section>`;
+}
+
+function planHTML(){let w=1;return MONTHS.map(m=>`<h3 class="mh">${m.t}: ${m.s}</h3><div class="weeks">${m.ch.map(i=>`<div class="wk"><span>Week ${w++}</span><div>Ch. ${i+1}: ${esc(CH[i].t)}</div></div>`).join('')}${m.cp?`<div class="wk"><span>Week ${w++}</span><div style="border-color:var(--r)"><b>${CP[m.cp].t}</b>, plus review of any chapter under 90%</div></div>`:''}</div>`).join('')}
+function cpRow(id){const c=CP[id],b=S.best[id];return `<button class="chrow" type="button" data-go="test" data-i="${id}" style="border:2px solid var(--r)"><span class="n" style="color:var(--r)">✓</span><span><b>${c.t}</b><small>${c.d}</small></span><span class="badge ${b>=80?'ok':(b!=null?'mid':'')}">${b!=null?'Best '+b+'%':'Not taken'}</span></button>`}
+function course(){
+  app.innerHTML=`<div class="wrap" style="padding-top:24px"><h1>Course</h1><p class="mut">Six months, one chapter a week. Work in order: each chapter builds on the last.</p>${MONTHS.map(m=>`<h3 class="mh">${m.t}: ${m.s}</h3><div class="chlist">${m.ch.map(i=>{const c=CH[i],[k,l]=status(i);return `<button class="chrow" type="button" data-go="ch" data-i="${i}"><span class="n">${i+1}</span><span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span><span class="badge ${k}">${l}</span></button>`}).join('')}${m.cp?cpRow(m.cp):''}</div>`).join('')}</div>`;
+}
+
+function chapter(i){
+  const c=CH[i];
+  if(!S.read[i]){S.read[i]=1;const n=addCards(c.V);if(n)setTimeout(()=>toast(n+' new words added to your review deck'),300)}
+  save();updDue();
+  app.innerHTML=`<section class="chhead"><div class="wrap"><button class="back" type="button" data-go="course">← All chapters</button><p style="margin:10px 0 4px">Chapter ${i+1} of ${CH.length}</p><h1>${esc(c.t)}</h1><p style="margin:0">${esc(c.s)}</p></div></section>
+  <div class="wrap">${c.L.map(l=>`<div class="lesson"><h2>${l.h}</h2>${l.p}<div class="ex">${l.ex.map(e=>`<div class="exr">${spk(e[0])}<div><div class="es">${esc(e[0])}</div><div class="mut">${esc(e[1])}</div></div></div>`).join('')}</div></div>`).join('')}
+  <div class="lesson"><h2>Chapter vocabulary</h2><p class="mut">These are now in your review deck.</p><div class="voc">${c.V.map(v=>`<div class="exr">${spk(v[0])}<div><div class="es">${esc(v[0])}</div><div class="mut">${esc(v[1])}</div></div></div>`).join('')}</div></div></div>
+  <section class="cta"><div class="wrap"><h2>Ready for the test?</h2><p>${c.Q.length} practical questions: listening, translating, building sentences and choosing the right form. You need 80% to pass.${S.best[i]!=null?' Your best so far: '+S.best[i]+'%.':''}</p><div class="row"><button class="btn" type="button" data-go="test" data-i="${i}">Take the Chapter ${i+1} test</button>${i<CH.length-1?`<button class="btn g" type="button" data-go="ch" data-i="${i+1}">Next chapter →</button>`:''}${i===11?`<button class="btn g" type="button" data-go="test" data-i="cp1">Month 3 checkpoint</button>`:''}${i===23?`<button class="btn g" type="button" data-go="test" data-i="cp2">Final exam</button>`:''}</div></div></section>`;
+  scrollTo(0,0);
+}
+
+const norm=s=>String(s).toLowerCase().replace(/[¿¡?!.,;:"“”«»]/g,'').replace(/\s+/g,' ').trim();
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const PRON=/^(yo|tú|tu|usted|él|ella|nosotros|nosotras|ustedes|ellos|ellas) /;
+function judge(input,answers){
+  const u=norm(input);if(!u)return null;
+  const A=answers.map(norm);
+  const forms=x=>[x,x.replace(PRON,'')];
+  for(const a of A)for(const f of forms(a))for(const g of forms(u))if(f===g)return{ok:1};
+  for(const a of A)for(const f of forms(a))for(const g of forms(u))if(strip(f)===strip(g))return{ok:1,acc:a};
+  return{ok:0};
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let T=null;
+function startTest(i){let qs,title;if(CP[i]){const c=CP[i];qs=shuffle(CH.slice(0,c.to).flatMap((x,j)=>x.Q.map(q=>({...q,ch:j})))).slice(0,c.n);title=c.t}else{i=+i;qs=CH[i].Q;title='Chapter '+(i+1)+' test'}T={i,qs,title,cp:!!CP[i],q:0,score:0,miss:[]};drawQ();scrollTo(0,0)}
+const KIND={mc:'Choose the right answer',ls:'Listen and choose the meaning',tr:'Translate into Spanish',fill:'Fill in the blank',ord:'Build the sentence'};
+function drawQ(){
+  const Q=T.qs[T.q];T.done=0;T.built=[];
+  let body='';
+  if(Q.k==='mc')body=`<div class="qq">${esc(Q.q)}</div><div class="opts">${Q.o.map((o,j)=>`<button class="opt" type="button" data-opt="${j}">${esc(o)}</button>`).join('')}</div>`;
+  if(Q.k==='ls')body=`<div class="row" style="align-items:center;margin:6px 0 16px">${spk(Q.say)}<span class="mut">Tap to listen (as many times as you like)</span></div><div class="opts">${Q.o.map((o,j)=>`<button class="opt" type="button" data-opt="${j}">${esc(o)}</button>`).join('')}</div>`;
+  if(Q.k==='tr'||Q.k==='fill')body=`<div class="qq">${esc(Q.q)}</div><input class="inp" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" lang="es" placeholder="Type in Spanish"><div class="acc">${['á','é','í','ó','ú','ñ','¿','¡'].map(a=>`<button type="button" data-acc="${a}">${a}</button>`).join('')}</div><div class="row"><button class="btn" type="button" id="check">Check</button></div>`;
+  if(Q.k==='ord'){T.pool=shuffle(norm(Q.a[0]).split(' ').map((w,j)=>({w,j})));body=`<div class="qq">${esc(Q.en)}</div><div class="chips built" id="built"></div><div class="chips" id="pool"></div><div class="row"><button class="btn" type="button" id="check">Check</button><button class="btn g" type="button" id="reset">Start over</button></div>`}
+  app.innerHTML=`<div class="wrap" style="padding-top:20px">${T.cp?`<button class="back" type="button" data-go="course">← Course</button>`:`<button class="back" type="button" data-go="ch" data-i="${T.i}">← Back to lesson</button>`}<h2 style="margin-top:8px">${T.title}</h2><div class="tbar"><i style="width:${T.q/T.qs.length*100}%"></i></div><p class="mut" style="margin:0">Question ${T.q+1} of ${T.qs.length} · Score ${T.score}</p><div class="qcard"><div class="qk">${KIND[Q.k]}</div>${body}<div id="fb"></div></div></div>`;
+  if(Q.k==='ord')drawChips();
+  const a=$('#ans');if(a){a.focus();a.onkeydown=e=>{if(e.key==='Enter')check()}}
+}
+function drawChips(){
+  $('#built').innerHTML=T.built.map((c,k)=>`<button class="chip" type="button" data-un="${k}">${esc(c.w)}</button>`).join('')||'<span class="mut">Tap the words below in order</span>';
+  $('#pool').innerHTML=T.pool.map((c,k)=>`<button class="chip" type="button" data-pk="${k}">${esc(c.w)}</button>`).join('');
+}
+function check(pick){
+  if(T.done)return;
+  const Q=T.qs[T.q];let ok=0,acc=null,yours='',right='';
+  if(Q.k==='mc'||Q.k==='ls'){ok=pick===Q.a;right=Q.o[Q.a];yours=Q.o[pick];
+    document.querySelectorAll('[data-opt]').forEach(b=>{const j=+b.dataset.opt;if(j===Q.a)b.classList.add('right');else if(j===pick)b.classList.add('wrong');b.disabled=true})}
+  else if(Q.k==='tr'||Q.k==='fill'){const v=$('#ans').value;if(!v.trim()){toast('Type an answer first.');return}
+    const r=judge(v,Q.a);ok=r.ok;acc=r.acc&&Q.a.find(x=>norm(x)===r.acc);yours=v;right=Q.a[0];$('#ans').disabled=true}
+  else{if(T.pool.length){toast('Use all the words first.');return}const u=T.built.map(c=>c.w).join(' ');ok=Q.a.some(a=>norm(a)===u);yours=u;right=Q.a[0]}
+  T.done=1;if(ok)T.score++;else{T.miss.push({Q,yours,right});if(Q.k==='tr'||Q.k==='ord'){addCards([[Q.a[0],Q.k==='tr'?Q.q:Q.en]]);updDue()}}
+  const last=T.q===T.qs.length-1;
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(acc?'Correct, but watch the accents':'¡Correcto!'):'Not quite'}</h3>${ok&&acc?`<p>Spelled with accents: <b>${esc(acc)}</b>. Accents can change meaning (hablo = I speak, habló = he spoke), so it’s worth getting them right.</p>`:''}${!ok?`<p>You answered: <b>${esc(yours)}</b><br>Correct answer: <b>${esc(right)}</b>${Q.a&&Q.a.length>1&&Q.k!=='mc'&&Q.k!=='ls'?`<br><span class="mut">Also accepted: ${Q.a.slice(1).map(esc).join(' · ')}</span>`:''}</p>`:''}<p><b>Why:</b> ${esc(Q.why)}</p><div class="row">${(Q.k!=='mc')?spk(Q.k==='ls'?Q.say:right):''}<button class="btn" type="button" id="next">${last?'See results':'Next question'}</button></div></div>`;
+  $('#next').focus();
+}
+function results(){
+  const pct=Math.round(T.score/T.qs.length*100),pass=pct>=80;
+  S.best[T.i]=Math.max(S.best[T.i]||0,pct);save();updDue();
+  app.innerHTML=`<div class="wrap" style="padding-top:24px"><h2>${T.title}: results</h2><div class="big">${pct}%</div><p><b>${pass?(T.cp?'¡Excelente! You passed.':'¡Excelente! You passed this chapter.'):'Not passed yet. You need 80%.'}</b> ${pass?'Keep these words fresh in your review deck.':(T.cp?'Look at which topics you missed below, revisit those chapters, then retake.':'Re-read the lesson, then try again.')+' Missed translations were added to your review deck.'}</p>
+  ${T.miss.length?`<h3 style="margin-top:20px">What to fix</h3>${T.miss.map(m=>`<div class="miss"><div class="mut">${m.Q.ch!=null?'Chapter '+(m.Q.ch+1)+' · ':''}${esc(m.Q.q||m.Q.en||m.Q.say)}</div><div>You: <b>${esc(m.yours)}</b> → Correct: <b>${esc(m.right)}</b></div><div style="margin-top:4px">${esc(m.Q.why)}</div></div>`).join('')}`:'<p>A perfect score. No mistakes to review.</p>'}
+  <div class="row"><button class="btn g" type="button" data-go="test" data-i="${T.i}">Retake test</button>${T.cp?(T.i==='cp1'&&pass?`<button class="btn" type="button" data-go="ch" data-i="12">Start Month 4</button>`:`<button class="btn" type="button" data-go="course">Back to course</button>`):(pass&&T.i<CH.length-1?`<button class="btn" type="button" data-go="ch" data-i="${T.i+1}">Start Chapter ${T.i+2}</button>`:`<button class="btn" type="button" data-go="ch" data-i="${T.i}">Back to lesson</button>`)}</div></div>`;
+  scrollTo(0,0);
+}
+
+let R=null;
+function review(){
+  const q=shuffle(dueCards());R={q,flip:0,rev:!!S.rev,n:0};
+  if(!Object.keys(S.cards).length){app.innerHTML=`<div class="wrap" style="padding-top:24px"><h1>Review</h1><p>Your deck is empty. Open Chapter 1 and its vocabulary is added here automatically.</p><button class="btn" type="button" data-go="ch" data-i="0">Open Chapter 1</button></div>`;return}
+  drawCard();
+}
+function drawCard(){
+  if(!R.q.length){const total=Object.keys(S.cards).length;app.innerHTML=`<div class="wrap" style="padding-top:24px"><h1>All caught up</h1><p>No cards are due right now${R.n?` (you reviewed ${R.n} this session)`:''}. You have ${total} cards in your deck; they’ll come back on a growing schedule: 1, 2, 4, 8, 16 then 30 days.</p><button class="btn" type="button" data-go="ch" data-i="${nextCh()}">Continue the course</button></div>`;updDue();return}
+  const k=R.q[0],c=S.cards[k],front=R.rev?c.en:k,back=R.rev?k:c.en;
+  app.innerHTML=`<div class="wrap" style="padding-top:24px"><h1>Review</h1><div class="row" style="justify-content:space-between;align-items:center;margin:0"><span class="mut">${R.q.length} due</span><button class="btn g" type="button" id="dir">${R.rev?'English → Spanish':'Spanish → English'}</button></div>
+  <button class="fc" type="button" id="card"><span class="w">${esc(front)}</span>${R.flip?`<span class="m">${esc(back)}</span>`:'<small>Tap to reveal</small>'}</button>
+  <div class="row" style="justify-content:center">${spk(k)}${R.flip?`<button class="btn g" type="button" id="miss">Missed it</button><button class="btn" type="button" id="knew">Knew it</button>`:`<button class="btn" type="button" id="show">Show answer</button>`}</div>
+  <p class="mut" style="text-align:center">Say the Spanish out loud before you flip.</p></div>`;
+}
+function grade(knew){
+  const k=R.q.shift(),c=S.cards[k];R.n++;
+  if(knew){c.b=Math.min(c.b+1,6);c.d=plus(GAP[c.b])}else{c.b=0;c.d=today();R.q.push(k)}
+  save();R.flip=0;drawCard();updDue();
+}
+
+function go(v,i){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='ch'||v==='test'?'course':v)));
+  if(v==='home')home();else if(v==='course')course();else if(v==='ch')chapter(+i);else if(v==='test')startTest(i);else if(v==='review')review();
+  if(v!=='ch'&&v!=='test')scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.say!=null){speak(b.dataset.say);return}
+  if(b.dataset.v){go(b.dataset.v);return}
+  if(b.dataset.go){go(b.dataset.go,b.dataset.i);return}
+  if(b.dataset.opt!=null){check(+b.dataset.opt);return}
+  if(b.dataset.acc){const a=$('#ans');if(a&&!a.disabled){const s=a.selectionStart??a.value.length,en=a.selectionEnd??s;a.value=a.value.slice(0,s)+b.dataset.acc+a.value.slice(en);a.focus();a.setSelectionRange(s+1,s+1)}return}
+  if(b.dataset.pk!=null&&!T.done){T.built.push(T.pool.splice(+b.dataset.pk,1)[0]);drawChips();return}
+  if(b.dataset.un!=null&&!T.done){T.pool.push(T.built.splice(+b.dataset.un,1)[0]);drawChips();return}
+  if(b.id==='check'){check();return}
+  if(b.id==='reset'&&!T.done){T.pool=T.pool.concat(T.built);T.built=[];drawChips();return}
+  if(b.id==='next'){if(T.q<T.qs.length-1){T.q++;drawQ()}else results();return}
+  if(b.id==='card'||b.id==='show'){R.flip=1;drawCard();return}
+  if(b.id==='knew'){grade(1);return}
+  if(b.id==='miss'){grade(0);return}
+  if(b.id==='dir'){S.rev=!S.rev;save();R.rev=S.rev;R.flip=0;drawCard();return}
+});
+
+updDue();home();
+}
+</script>
+</body>
+</html>
